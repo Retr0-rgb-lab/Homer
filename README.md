@@ -29,7 +29,7 @@ Homer provides reliability while Homer-meta gives self-iterativity
 | **Role** | Control plane: contracts, path leases, evidence, gates | Dispatch **memory**: learn from waves, improve the *next* plan |
 | **Board** | `.homer/` | `.homer-meta/` |
 | **CLI** | `homer` | `homer-meta` |
-| **Install** | `npm i -D @pelec/homer` → both bins available | Same package — no separate download |
+| **Install** | `npm i -D @pelec/homer` → both bins available | Same package  |
 | **Required?** | Yes, for freeze / claim / gate | No — Homer alone is valid |
 
 ```text
