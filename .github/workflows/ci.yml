@@ -17,3 +17,18 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  stress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:stress
+      - run: npm run stress:wave -- --help || true
+      - run: node scripts/stress/run-wave.mjs --tmp
+      - run: node scripts/stress/concurrent-claim.mjs --tmp

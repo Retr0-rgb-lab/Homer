@@ -27,6 +27,12 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:gate-c": "vitest run tests/integration/gate-c.test.ts tests/domain tests/lease.test.ts tests/l0.test.ts tests/schema.test.ts tests/init.test.ts",
+    "test:stress": "vitest run tests/stress tests/skill",
+    "stress:cli": "node scripts/stress/cli-harness.mjs",
+    "stress:wave": "node scripts/stress/run-wave.mjs",
+    "stress:race": "node scripts/stress/concurrent-claim.mjs",
+    "stress:agents": "vitest run tests/skill/adversarial-protocol.test.ts",
     "prepare": "npm run build"
   },
   "license": "MIT",
