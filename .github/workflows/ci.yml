@@ -32,3 +32,29 @@ jobs:
       - run: npm run stress:wave -- --help || true
       - run: node scripts/stress/run-wave.mjs --tmp
       - run: node scripts/stress/concurrent-claim.mjs --tmp
+
+  meta-stress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:meta-stress
+      - name: meta-stress wave (--tmp if present)
+        run: |
+          if [ -f scripts/meta-stress/run-meta-wave.mjs ]; then
+            node scripts/meta-stress/run-meta-wave.mjs --tmp
+          else
+            echo "run-meta-wave.mjs missing; skip"
+          fi
+      - name: meta-stress race (--tmp if present)
+        run: |
+          if [ -f scripts/meta-stress/concurrent-record.mjs ]; then
+            node scripts/meta-stress/concurrent-record.mjs --tmp
+          else
+            echo "concurrent-record.mjs missing; skip"
+          fi

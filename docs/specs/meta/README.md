@@ -31,6 +31,7 @@
 | [05-cli.md](./05-cli.md) | CLI | `homer-meta` 命令面 |
 | [06-skills.md](./06-skills.md) | Skills | 主 agent 元认知义务与模板 |
 | [07-metrics-testing.md](./07-metrics-testing.md) | 指标与测试 | M1–M3 主指标、护栏、门槛 |
+| [stress/](./stress/) | **Suite MS** | 带 meta 的压测：双 CLI、并发、chaos、环污染、scale（不含 dogfood） |
 | [schemas/](./schemas/) | JSON Schema | 机读 schema |
 
 ## 产品决策（grilling 锁定）
@@ -64,7 +65,8 @@
 2. `01` → `02` → `03` → `04`  
 3. `05-cli.md` → `06-skills.md`  
 4. `07-metrics-testing.md`  
-5. `schemas/*`  
+5. `stress/*`（Suite MS，实现 Meta 后压测）  
+6. `schemas/*`  
 
 ## 与 Homer 的边界
 

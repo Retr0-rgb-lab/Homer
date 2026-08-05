@@ -93,3 +93,15 @@ To promote a host from **skills-only** → **full**:
 - Strategy memory: outcomes → wave report → proposals → human **promote** → playbooks → prepare brief.
 - Specs: `docs/specs/meta/`.
 - Install skills: `homer-meta init --with-skills --hosts grok,kimi`.
+
+### Suite MS (meta stress)
+
+> Specs: `docs/specs/meta/stress/` (acceptance: `12-acceptance-ci.md`).  
+> CI job: `meta-stress` (`npm run test:meta-stress`, optional wave/race scripts).  
+> Incremental to Meta-C; does not replace Homer-only stress.
+
+**Honest hole (v1, locked):** `false_green_outcomes` — an explicit  
+`homer-meta record-outcome --gate-result passed` on a claim that is still  
+`active` **is allowed** (does not hard-reject). `from-homer` without a flag on  
+an active claim remains USAGE. Stress must document this; do not treat it as  
+a closed FAR for meta v1. See `docs/specs/meta/stress/01-metrics.md`.

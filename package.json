@@ -34,6 +34,9 @@
     "stress:wave": "node scripts/stress/run-wave.mjs",
     "stress:race": "node scripts/stress/concurrent-claim.mjs",
     "stress:agents": "vitest run tests/skill/adversarial-protocol.test.ts",
+    "test:meta-stress": "vitest run tests/meta-stress",
+    "meta-stress:wave": "node scripts/meta-stress/run-meta-wave.mjs",
+    "meta-stress:race": "node scripts/meta-stress/concurrent-record.mjs",
     "prepare": "npm run build"
   },
   "license": "MIT",

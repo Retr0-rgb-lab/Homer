@@ -12,9 +12,9 @@ function hasDir(base: string, name: string): boolean {
 }
 
 /**
- * Walk upward for a repo root containing `.homer-meta/` and/or `.homer/`.
- * Prefer a directory that has either marker. Detect ROOT_MISMATCH if both
- * markers appear at different levels of the walk.
+ * Walk upward collecting `.homer/` and `.homer-meta/` markers.
+ * ROOT_MISMATCH if markers live at different directory levels.
+ * Returns nearest directory that has `.homer-meta` if present, else nearest with `.homer`.
  */
 export function findMetaRepoRoot(startDir: string): string | null {
   let dir = resolve(startDir);
@@ -22,28 +22,22 @@ export function findMetaRepoRoot(startDir: string): string | null {
   let foundMeta: string | null = null;
 
   for (;;) {
-    const hasHomer = hasDir(dir, ".homer");
-    const hasMeta = hasDir(dir, ".homer-meta");
-
-    if (hasHomer) foundHomer = foundHomer ?? dir;
-    if (hasMeta) foundMeta = foundMeta ?? dir;
-
-    if (hasHomer || hasMeta) {
-      if (foundHomer && foundMeta && foundHomer !== foundMeta) {
-        throw new MetaError(
-          "ROOT_MISMATCH",
-          `.homer at ${foundHomer} vs .homer-meta at ${foundMeta}`,
-        );
-      }
-      return dir;
-    }
+    if (hasDir(dir, ".homer")) foundHomer = foundHomer ?? dir;
+    if (hasDir(dir, ".homer-meta")) foundMeta = foundMeta ?? dir;
 
     const parent = dirname(dir);
-    if (parent === dir) {
-      return null;
-    }
+    if (parent === dir) break;
     dir = parent;
   }
+
+  if (foundHomer && foundMeta && foundHomer !== foundMeta) {
+    throw new MetaError(
+      "ROOT_MISMATCH",
+      `.homer at ${foundHomer} vs .homer-meta at ${foundMeta}`,
+    );
+  }
+
+  return foundMeta ?? foundHomer ?? null;
 }
 
 export function requireMetaRoot(startDir: string): string {

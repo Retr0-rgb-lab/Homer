@@ -25,6 +25,7 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | [07-testing.md](./07-testing.md) | 测试 | 门槛 C、fixture、CI |
 | [stress/](./stress/) | **压测 Suite S** | 并发/chaos/假 agent/scale/进程 CLI（**不含** nightly dogfood） |
 | [meta/](./meta/) | **Homer-meta** | 可选伴生元层：outcome/wave/brief/stats/proposals/playbooks |
+| [meta/stress/](./meta/stress/) | **Suite MS** | 带 meta 压测（双 CLI / 外环 / 不重复 lease） |
 | [schemas/](./schemas/) | JSON Schema | 机读 schema 草案 |
 
 ### Stress 子模块（`stress/`）
@@ -73,3 +74,5 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | v1.3 | 2026-08-05 | Stress Suite S Oracle v1.1 + claim 互斥 v1.2 |
 | v1.4 | 2026-08-05 | 新增 `meta/` Homer-meta 规格（v1.0） |
 | v1.5 | 2026-08-05 | Homer-meta Oracle v1.1（gate-fail/record-event/schema） |
+| v1.6 | 2026-08-05 | 新增 `meta/stress/` Suite MS 压测规格 v1.0 |
+| v1.7 | 2026-08-05 | Suite MS Oracle v1.1（RMW/ROOT/诚实洞） |
