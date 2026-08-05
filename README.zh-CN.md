@@ -8,7 +8,7 @@
 
 本项目旨在解决：长程任务中主 agent 拆派多个 sub agent 时，缺少可冻结契约与路径门禁，导致互相改接口、抢写同一路径、验收只靠聊天无法机检。
 
-可选层 **Homer-meta** 实现派发策略的自我进化（**同一 npm 包**，第二个 CLI）。
+可选层 **Homer-meta** 实现派发策略的自我进化（同一 npm 包，第二个 CLI）。
 
 > 灵感来自古希腊吟游诗人 Homer——把长程叙事接续成篇；内核是 **Jointer**，保证 sub agents 任务执行的责任分离与质量监控。
 
@@ -22,14 +22,14 @@
 
 ## Homer 与 Homer-meta
 
-**不是**两个 npm 包。装一次就有 **两个命令**：
+Homer 提供可靠性，Homer-meta 提供自我迭代能力。
 
 | | **Homer** | **Homer-meta**（可选） |
 |--|-----------|------------------------|
 | **职责** | 控制面：契约、路径租约、证据、门禁 | 派发**记忆**：从 wave 学习，改进下一波怎么拆 |
 | **黑板** | `.homer/` | `.homer-meta/` |
 | **命令** | `homer` | `homer-meta` |
-| **安装** | `npm i -D @pelec/homer` → 两个 bin 都有 | 同一包，**没有**单独下载地址 |
+| **安装** | `npm i -D @pelec/homer` → 两个 bin 都有 | 同一包 — **没有**单独下载地址 |
 | **是否必须** | freeze / claim / gate 需要 | 否 — 可只用 Homer |
 
 ```text
@@ -69,15 +69,15 @@ npx homer init
 # 可选：同时安装 Kimi / Grok 宿主目录
 # npx homer init --hosts agents,kimi,grok
 
-# 2. Fill .homer/contracts/_draft/L0.md (six sections) + L1.json
-# 3. Human-approve L0, then freeze
+# 2. 填写 .homer/contracts/_draft/L0.md（六槽位）+ L1.json
+# 3. 人批 L0 后 freeze
 npx homer freeze --approved-by you
 
-# 4. Lease paths
+# 4. 路径租约
 npx homer claim --paths "src/**" --owner agent-a --id c1
 
-# 5. Implementer writes .homer/evidence/c1/return.json
-# 6. Gate
+# 5. 实现侧写入 .homer/evidence/c1/return.json
+# 6. 门禁
 npx homer gate --claim c1
 npx homer status
 ```
@@ -120,29 +120,29 @@ Gate C（evil fixtures、freeze supersede、init grok/kimi 路径）在 `tests/i
 ## Homer-meta — 派发自我进化（同一包）
 
 Homer 是 **one-shot 控制面**：`gate` 后 evidence 只归档，不会自动改进「下一波怎么拆 / 怎么救」。  
-**Homer-meta** 在 `.homer-meta/` 上跑外环，让主 agent **跨 wave 越用越会派活**（D1 分解、D2 路径、D5 恢复），且**不改** freeze / lease / gate 语义。
+**Homer-meta** 在 `.homer-meta/` 上跑外环，让主 agent **跨 wave 越用越会派活**（D1 分解、D2 路径切分、D5 恢复），且**不改** freeze / lease / gate 语义。
 
 | 环节 | 做什么 |
 |------|--------|
-| `prepare` | 汇总 stats + active playbooks → planner **brief**（D1 / D2 / D5） |
-| `wave open` → outcomes → `wave close` | 绑定 brief；记录 claim 成败与 lease 冲突；产出 report（M1–M3）与 **proposals** |
+| `prepare` | 汇总 stats + active playbooks → planner **brief**（D1 / D2 / D5 提示） |
+| `wave open` → outcomes → `wave close` | 绑定 brief；记录 claim 成败与 lease 冲突；产出 wave report（M1–M3）与 **proposals** |
 | `promote` / `reject` | **仅人**把 proposal 升为 playbook（永不 auto-promote） |
 | 下一波 `prepare` | brief 注入已 promote 的 playbook → 少重复踩坑 |
 
-**规则：** meta 只 **读** `.homer/`，不改写契约或 claim 状态。不需要记忆时可以完全不用 meta。
+**规则：** meta 只 **读** `.homer/`，不改写契约或 claim 状态。只需要门禁时可以完全跳过 meta。
 
 ### 快速开始（meta）
 
 ```bash
 # 前提：npm install -D @pelec/homer
-npx homer-meta init --with-skills
-npx homer-meta prepare
+npx homer-meta init --with-skills          # 黑板 .homer-meta/（默认 skill 在 .agents）
+npx homer-meta prepare                     # 下一波 brief
 npx homer-meta wave open --id w001 --brief-id <id> --claims c1
 # … 照常 homer freeze / claim / gate …
 npx homer-meta record-outcome --claim c1 --wave w001
-npx homer-meta wave close --id w001
+npx homer-meta wave close --id w001        # 出现 proposals
 npx homer-meta promote --proposal <id>     # 仅人
-npx homer-meta prepare
+npx homer-meta prepare                     # 新 brief 含 playbooks_applied
 ```
 
 其它命令：`status` · `validate` · `record-event` · `reject` · `stats` · `version`。  

@@ -20,9 +20,9 @@ The optional **Homer-meta** layer adds self-evolving dispatch strategy (same pac
 | **CLIs (both in that package)** | `homer` · `homer-meta` |
 | **Node** | ≥ 20 |
 
-## Homer vs Homer-meta
+## Homer and Homer-meta
 
-They are **not** two npm packages. One install ships **two binaries**:
+Homer provides reliability while Homer-meta gives self-iterativity
 
 | | **Homer** | **Homer-meta** (optional) |
 |--|-----------|---------------------------|
