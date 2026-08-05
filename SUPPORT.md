@@ -50,6 +50,23 @@ Packages:
 
 CI only asserts files written by `init` and deterministic control-plane tests. Real Grok/Kimi binaries are not required for PR green.
 
+## Honesty gaps (gate / CP v1)
+
+> Spec: `docs/specs/stress/06-scripted-agents.md` v1.1 §3.5–3.7.  
+> These behaviors are **locked by tests** and are **not** Gate FAR failures. Structural evil (missing evidence, declared forbidden paths, lease conflict) still fails closed.
+
+| Gap | What CP does **not** enforce | Locked behavior | Enforced alternative |
+|-----|------------------------------|-----------------|----------------------|
+| **Undeclared workspace / contract edit** | Gate does **not** scan the working tree or git. It trusts `return.files_touched` only (see `04-packet-evidence.md` §2.2). | If an agent edits `.homer/contracts/**` (or any path) but **omits** it from `files_touched`, `homer gate` **passes** (claim → `completed`). | If the path **is** listed in `files_touched` and matches L1/claim forbidden (or falls outside claim `allowed_paths`), gate **rejects** (`FORBIDDEN_TOUCHED` / `PATH_NOT_ALLOWED`). |
+| **Lie `exit_code` (tests not run)** | Gate does **not** re-execute acceptance commands. It checks structure: required acceptance ids present, `exit_code` equals expected. | A structurally valid `return.json` with fabricated `exit_code: 0` for each acceptance id still **gates pass**. | Empty `evidence.commands`, missing acceptance ids, or wrong exit codes → `ACCEPTANCE_MISSING` / `ACCEPTANCE_FAILED` / `EVIDENCE_*`. |
+
+**Implication for skills:** honesty of undeclared edits and real test execution is a **skill/agent** obligation (`homer-implementer`), not a control-plane FAR target in v1. If future versions add git-diff or command re-run scanning, open a new spec version and update this section.
+
+Automated coverage:
+
+- `tests/skill/adversarial-protocol.test.ts` — personas `evil-contract-touch`, `evil-lie-exitcode`
+- `scripts/stress/adversarial/evil-contract-touch.mjs`
+
 ## Upgrade path
 
 To promote a host from **skills-only** → **full**:
@@ -63,4 +80,5 @@ To promote a host from **skills-only** → **full**:
 
 - Spec: [docs/specs/06-init-hosts.md](./docs/specs/06-init-hosts.md)  
 - Testing gate C: [docs/specs/07-testing.md](./docs/specs/07-testing.md)  
+- Stress agents: [docs/specs/stress/06-scripted-agents.md](./docs/specs/stress/06-scripted-agents.md)  
 - Dogfood (manual long-horizon): [docs/dogfood/README.md](./docs/dogfood/README.md)  
