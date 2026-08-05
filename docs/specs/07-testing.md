@@ -1,6 +1,7 @@
-# Module 07 — Testing Gate C — Spec v1.1
+# Module 07 — Testing Gate C — Spec v1.2
 
 > 日期: 2026-08-05  
+> 压测扩展：见 [`stress/`](./stress/) **Suite S**（v1.0）  
 
 ---
 
@@ -8,14 +9,17 @@
 
 v1 发版必须满足测试门槛 **C**：控制面确定性测试 + 宿主集成（Grok/Kimi 路径）+ 反回归坏人剧本。真模型长程 e2e 不挡 PR。
 
+**Gate C 之后**须实现 **Stress Suite S**（并发、chaos、脚本假 agent、scale、进程 CLI、skill 内容）——规格在 `docs/specs/stress/`，**不含** nightly dogfood。
+
 ## 1. 测试分层
 
 | 层 | 工具建议 | 内容 |
 |----|----------|------|
-| Unit | node:test 或 vitest | L0 解析、L1 schema、glob 冲突 a–f、gate 纯函数 |
+| Unit | node:test 或 vitest | L0 解析、L1 schema、glob 冲突 a–l、gate 纯函数 |
 | Integration | vitest + temp dir fixture | 完整 `.homer` 目录上跑 CLI |
 | Host path | integration | init 后 skill 文件落点 |
-| Nightly | optional | 真 Grok dogfood |
+| **Stress Suite S** | vitest + scripts/stress | 见 `stress/00-overview.md` |
+| Nightly dogfood | optional | 真 Grok——**不在 Suite S 交付范围** |
 
 ## 2. 必须覆盖的不变量（清单）
 
@@ -94,9 +98,23 @@ jobs:
 - PR 必跑真 LLM  
 - CI 依赖本机已安装 Grok/Kimi 二进制（仅检查 init 写出的文件）  
 
-## 6. 版本变更
+## 6. 与 Stress Suite S 的边界
+
+| | Gate C（本文件） | Suite S（`stress/`） |
+|--|------------------|----------------------|
+| 竞态多进程 claim | 否 | **是** |
+| 子进程 bin harness | 否（in-process 即可） | **是** |
+| 脚本假 agent | 否 | **是** |
+| chaos 损坏板 | 否 | **是** |
+| scale 50 claims | 否 | **是** |
+| 真宿主 dogfood | 否 | **否**（仍 optional 文档） |
+
+DoD：Gate C + Suite S 均见 `stress/09-acceptance-ci.md`。
+
+## 7. 版本变更
 
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
-| v1.1 | Oracle：a–l、supersede、gate completed | 
+| v1.1 | Oracle：a–l、supersede、gate completed |
+| v1.2 | 链接 Stress Suite S；分层表补充 | 

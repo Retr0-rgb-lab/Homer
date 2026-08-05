@@ -23,7 +23,24 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | [05-cli.md](./05-cli.md) | CLI | 命令面、退出码、I/O |
 | [06-init-hosts.md](./06-init-hosts.md) | 宿主 | init、skills、能力矩阵 |
 | [07-testing.md](./07-testing.md) | 测试 | 门槛 C、fixture、CI |
+| [stress/](./stress/) | **压测 Suite S** | 并发/chaos/假 agent/scale/进程 CLI（**不含** nightly dogfood） |
 | [schemas/](./schemas/) | JSON Schema | 机读 schema 草案 |
+
+### Stress 子模块（`stress/`）
+
+| 文件 | 说明 |
+|------|------|
+| [stress/README.md](./stress/README.md) | 压测索引 |
+| [stress/00-overview.md](./stress/00-overview.md) | 目标、危害目录、波浪 |
+| [stress/01-metrics.md](./stress/01-metrics.md) | FAR/FRR、租约、延迟 |
+| [stress/02-fixtures.md](./stress/02-fixtures.md) | 磁盘 fixture |
+| [stress/03-cli-process.md](./stress/03-cli-process.md) | 子进程 harness |
+| [stress/04-concurrency.md](./stress/04-concurrency.md) | claim 竞态 |
+| [stress/05-chaos.md](./stress/05-chaos.md) | 板损坏/中断 |
+| [stress/06-scripted-agents.md](./stress/06-scripted-agents.md) | 脚本假 agent |
+| [stress/07-scale.md](./stress/07-scale.md) | 数量级与 budget |
+| [stress/08-skill-content.md](./stress/08-skill-content.md) | skill 内容与 init 保真 |
+| [stress/09-acceptance-ci.md](./stress/09-acceptance-ci.md) | scripts、CI、DoD |
 
 ## 实现语言与包
 
@@ -41,7 +58,8 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 3. `05-cli.md`  
 4. `06-init-hosts.md`  
 5. `07-testing.md`  
-6. `schemas/*`  
+6. `stress/*`（压测 Suite S，在 Gate C 之后实现）  
+7. `schemas/*`  
 
 ## 版本
 
@@ -49,3 +67,4 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 |-----|------|------|
 | v1.0 | 2026-08-05 | 初稿，来自 grilling + 知识库 |
 | v1.1 | 2026-08-05 | Oracle 修复 P0：freeze supersede、version 改写、glob a–l、gate 状态机、budget |
+| v1.2 | 2026-08-05 | 新增 `stress/` 压测规格（除 nightly dogfood） |
