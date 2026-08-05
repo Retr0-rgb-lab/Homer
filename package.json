@@ -1,6 +1,6 @@
 {
   "name": "@pelec/homer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Control plane connecting coding agents with contracts and gates",
   "type": "module",
   "bin": {
