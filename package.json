@@ -19,7 +19,10 @@
     "dist",
     "bin",
     "schemas",
-    "templates"
+    "templates",
+    "LICENSE",
+    "README.md",
+    "SUPPORT.md"
   ],
   "engines": {
     "node": ">=20"
@@ -37,9 +40,34 @@
     "test:meta-stress": "vitest run tests/meta-stress",
     "meta-stress:wave": "node scripts/meta-stress/run-meta-wave.mjs",
     "meta-stress:race": "node scripts/meta-stress/concurrent-record.mjs",
-    "prepare": "npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build && npm test",
+    "pack:check": "npm pack --dry-run"
   },
+  "keywords": [
+    "homer",
+    "cli",
+    "agents",
+    "coding-agents",
+    "contracts",
+    "gates",
+    "orchestration",
+    "multi-agent"
+  ],
+  "author": "Retr0-rgb-lab",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retr0-rgb-lab/Homer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Retr0-rgb-lab/Homer/issues"
+  },
+  "homepage": "https://github.com/Retr0-rgb-lab/Homer#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/picomatch": "^4.0.3",
