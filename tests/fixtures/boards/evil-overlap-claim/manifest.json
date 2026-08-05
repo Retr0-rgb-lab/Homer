@@ -1,0 +1,11 @@
+{
+  "id": "evil-overlap-claim",
+  "description": "One active claim owns src/**",
+  "expect": {
+    "second_claim_paths": [
+      "src/foo.ts"
+    ],
+    "exit_code": 4,
+    "error_code": "CLAIM_CONFLICT"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "evil-stale-version",
+  "description": "current=v002; claim old-v is v001 released (superseded) — gate must reject",
+  "expect": {
+    "gate_claim": "old-v",
+    "exit_code": 1,
+    "error_code": "CLAIM_NOT_ACTIVE"
+  }
+}

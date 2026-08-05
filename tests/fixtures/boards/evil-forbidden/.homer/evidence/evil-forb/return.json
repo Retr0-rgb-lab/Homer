@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "claim_id": "evil-forb",
+  "contract_version": "v001",
+  "files_touched": [
+    "src/secret.ts"
+  ],
+  "evidence": {
+    "commands": [
+      {
+        "id": "acc-1",
+        "command": "npm test",
+        "exit_code": 0,
+        "logged_at": "2026-08-05T00:00:00.000Z"
+      }
+    ]
+  },
+  "decisions": [],
+  "open_questions": []
+}

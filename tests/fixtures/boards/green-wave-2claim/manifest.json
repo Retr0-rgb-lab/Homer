@@ -1,0 +1,12 @@
+{
+  "id": "green-wave-2claim",
+  "description": "Frozen board for dual-claim green wave; L1.acceptance is only acc-all (scheme A')",
+  "expect": {
+    "claim_paths": [
+      "src/**",
+      "tests/**"
+    ],
+    "acceptance_id": "acc-all",
+    "gate_exit_code": 0
+  }
+}

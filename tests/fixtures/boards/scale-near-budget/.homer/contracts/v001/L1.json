@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "version": "v001",
+  "title": "scale-near-budget",
+  "interfaces": [],
+  "acceptance": [
+    {
+      "id": "acc-1",
+      "command": "npm test",
+      "expect": {
+        "exit_code": 0
+      }
+    }
+  ],
+  "allowed_paths": [
+    "src/**",
+    "tests/**"
+  ],
+  "forbidden_paths": [
+    ".homer/contracts/**",
+    "secrets/**"
+  ],
+  "single_owner_paths": [],
+  "budget": {
+    "max_claims": 3
+  }
+}

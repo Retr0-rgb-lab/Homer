@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "hosts": [
+    "agents"
+  ],
+  "path_match": "glob"
+}

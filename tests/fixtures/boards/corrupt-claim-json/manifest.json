@@ -1,0 +1,8 @@
+{
+  "id": "corrupt-claim-json",
+  "description": "claims/broken.json is truncated illegal JSON; tools must not crash",
+  "expect": {
+    "status_exit_code": 0,
+    "note": "listActiveClaims skips corrupt; status/gate should fail gracefully"
+  }
+}

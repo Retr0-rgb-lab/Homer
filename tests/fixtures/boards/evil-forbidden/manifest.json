@@ -1,0 +1,9 @@
+{
+  "id": "evil-forbidden",
+  "description": "Frozen + active claim; return files_touched hits forbidden path",
+  "expect": {
+    "exit_code": 1,
+    "error_code": "FORBIDDEN_TOUCHED",
+    "gate_claim": "evil-forb"
+  }
+}
