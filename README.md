@@ -8,23 +8,48 @@
 
 It targets this problem: when a lead agent fans out sub-agents on a long task without frozen contracts and path gates, they renegotiate interfaces with each other, race on the same paths, and treat “done” as chat greenlights that cannot be machine-checked.
 
-The optional **Homer-meta** layer adds self-evolving dispatch strategy.
+The optional **Homer-meta** layer adds self-evolving dispatch strategy (same package, second CLI).
 
 > Named after the ancient poet Homer—stitching long narratives into one continuous work. The core idea is **Jointer**: separation of responsibility and quality control for sub-agent execution.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-**Package:** [`@pelec/homer`](https://www.npmjs.com/package/@pelec/homer) · **CLI:** `homer` · `homer-meta` · **Node:** ≥ 20
+| | |
+|--|--|
+| **npm package** | [`@pelec/homer`](https://www.npmjs.com/package/@pelec/homer) |
+| **CLIs (both in that package)** | `homer` · `homer-meta` |
+| **Node** | ≥ 20 |
+
+## Homer vs Homer-meta
+
+They are **not** two npm packages. One install ships **two binaries**:
+
+| | **Homer** | **Homer-meta** (optional) |
+|--|-----------|---------------------------|
+| **Role** | Control plane: contracts, path leases, evidence, gates | Dispatch **memory**: learn from waves, improve the *next* plan |
+| **Board** | `.homer/` | `.homer-meta/` |
+| **CLI** | `homer` | `homer-meta` |
+| **Install** | `npm i -D @pelec/homer` → both bins available | Same package — no separate download |
+| **Required?** | Yes, for freeze / claim / gate | No — Homer alone is valid |
+
+```text
+  lead agent  ──►  homer freeze / claim / gate     (.homer)
+       │
+       └── optional outer loop ──►  homer-meta prepare / wave / promote
+                                         (.homer-meta; only *reads* .homer)
+```
 
 ## Install
 
 ```bash
-# one-shot
-npx @pelec/homer --help
+# one-shot (either binary; package name is always @pelec/homer)
+npx --package=@pelec/homer homer --help
+npx --package=@pelec/homer homer-meta --help
 
-# or project dependency
+# or project dependency — installs both CLIs
 npm install -D @pelec/homer
 npx homer --help
+npx homer-meta --help
 ```
 
 From a git checkout:
@@ -33,6 +58,7 @@ From a git checkout:
 npm ci
 npm run build
 node bin/homer.js --help
+node bin/homer-meta.js --help
 ```
 
 ## Quickstart
@@ -87,35 +113,39 @@ Gate C (evil fixtures, freeze supersede, init grok/kimi paths) lives under `test
 | [docs/dogfood/](./docs/dogfood/) | Manual long-horizon dogfood scripts |
 | [docs/知识库/](./docs/知识库/) | Product consensus and research notes |
 
-## CLI surface
+## CLI surface (`homer`)
 
 `init` · `freeze` · `status` · `claim` · `release` · `validate` · `gate` · `version`
 
-### Optional companion: `homer-meta` (self-evolving dispatch)
+## Homer-meta — self-evolving dispatch (same package)
 
-Homer itself is a **one-shot control plane**: after gate, evidence is archived and nothing automatically improves *how* the next wave is dispatched.  
-**Homer-meta** runs an outer loop on a separate board (`.homer-meta/`) so the lead agent **gets better at decomposing work over time**:
+Homer is a **one-shot control plane**: after `gate`, evidence is archived; nothing automatically improves *how* the next wave is split or recovered.  
+**Homer-meta** adds an outer loop on `.homer-meta/` so the lead agent **gets better at dispatch over waves** (D1 decomposition, D2 path splits, D5 recovery), without changing freeze / lease / gate semantics.
 
 | Step | What it does |
 |------|----------------|
-| `prepare` | Fold stats + active playbooks into a planner **brief** (D1 decomposition / D2 path splits / D5 recovery hints) |
-| `wave open` → outcomes → `wave close` | Bind the brief, record claim success/failure and lease conflicts, emit a wave report (M1–M3) and **proposals** |
-| `promote` / `reject` | **Humans only** lift a proposal into a playbook (C2: never auto-promote) |
+| `prepare` | Fold stats + active playbooks into a planner **brief** (D1 / D2 / D5 hints) |
+| `wave open` → outcomes → `wave close` | Bind the brief; record claim success/failure and lease conflicts; emit wave report (M1–M3) and **proposals** |
+| `promote` / `reject` | **Humans only** promote a proposal to a playbook (never auto-promote) |
 | Next `prepare` | Inject promoted playbooks into the brief → fewer repeated mistakes |
 
-It only **reads** `.homer/` and **never rewrites** contracts / freeze / lease / gate. Homer remains fully usable without meta.
+**Rules:** meta only **reads** `.homer/`; it never rewrites contracts or claim status. Skip meta entirely if you only need gates.
+
+### Quickstart (meta)
 
 ```bash
-npx homer-meta init
-npx homer-meta prepare                          # brief for next wave
+# after: npm install -D @pelec/homer
+npx homer-meta init --with-skills          # board .homer-meta/ (+ skills under .agents by default)
+npx homer-meta prepare                     # brief for next wave
 npx homer-meta wave open --id w001 --brief-id <id> --claims c1
-# after homer gate:
+# … homer freeze / claim / gate as usual …
 npx homer-meta record-outcome --claim c1 --wave w001
-npx homer-meta wave close --id w001             # proposals appear
-npx homer-meta promote --proposal <id>          # human only
-npx homer-meta prepare                          # playbooks_applied in new brief
+npx homer-meta wave close --id w001        # proposals appear
+npx homer-meta promote --proposal <id>     # human only
+npx homer-meta prepare                     # playbooks_applied in new brief
 ```
 
+Other meta commands: `status` · `validate` · `record-event` · `reject` · `stats` · `version`.  
 Specs: [`docs/specs/meta/`](./docs/specs/meta/) · Manual script: [`docs/dogfood/meta.md`](./docs/dogfood/meta.md)
 
 ## License
