@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/schemas/cold-start.schema.json",
+  "title": "Homer Cold-Start Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "contract_version",
+    "l0_summary",
+    "l1_slice",
+    "allowed_paths",
+    "forbidden_paths"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "claim_id": { "type": "string", "minLength": 1 },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "l0_summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "l1_slice": {
+      "type": "object",
+      "required": ["acceptance_ids"],
+      "properties": {
+        "interfaces": { "type": "array" },
+        "acceptance_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "allowed_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "forbidden_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "budget": { "type": "object" },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pointers": {
+      "type": "object",
+      "properties": {
+        "files": { "type": "array", "items": { "type": "string" } },
+        "symbols": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "transcript": {
+      "type": "string",
+      "maxLength": 0,
+      "description": "Must be absent or empty; non-empty fails validate"
+    }
+  }
+}
