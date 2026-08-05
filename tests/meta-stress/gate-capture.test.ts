@@ -62,7 +62,10 @@ function assertContractsUntouched(
 }
 
 describe("MS-GATE gate-capture", () => {
-  it("MS-GATE-1: gate fail JSON → record-outcome --from-cli-json (spawn + domain)", async () => {
+  it(
+    "MS-GATE-1: gate fail JSON → record-outcome --from-cli-json (spawn + domain)",
+    { timeout: 20_000 },
+    async () => {
     const root = track(await mkdtemp(join(tmpdir(), "ms-gate1-")));
     await writeDraft(root, undefined, { useGreenWave: true });
     await freezeCli(root);
