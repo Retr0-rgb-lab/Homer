@@ -66,10 +66,10 @@
 
 Track completion in `.superpowers/sdd/progress.md` if using SDD, or update this README checkboxes:
 
-- [ ] W0  
-- [ ] W1a  
-- [ ] W1b  
-- [ ] W2  
-- [ ] W3  
-- [ ] W4  
-- [ ] W5  
+- [x] W0  
+- [x] W1a  
+- [x] W1b  
+- [x] W2  
+- [x] W3  
+- [x] W4  
+- [x] W5 (2026-08-05 subagent execution; 121 tests)  
