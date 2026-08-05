@@ -6,36 +6,82 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-## 状态
+**Package:** [`@retr0-rgb-lab/homer`](https://www.npmjs.com/package/@retr0-rgb-lab/homer) · **CLI:** `homer` · **Node:** ≥ 20
 
-**规格阶段（v1 specs）**。实现尚未开始。产品共识见 `docs/知识库/`，实现规格见 `docs/specs/`。
+## Install
 
-## 仓库
+```bash
+# one-shot
+npx @retr0-rgb-lab/homer --help
 
-- GitHub: https://github.com/Retr0-rgb-lab/Homer  
-- License: [MIT](./LICENSE)  
-- 计划包名: `@retr0-rgb-lab/homer`（CLI: `homer`）
+# or project dependency
+npm install -D @retr0-rgb-lab/homer
+npx homer --help
+```
 
-## 文档
+From a git checkout:
+
+```bash
+npm ci
+npm run build
+node bin/homer.js --help
+```
+
+## Quickstart
+
+```bash
+# 1. Initialize board + host skills (default: grok + kimi)
+npx homer init
+# or: npx homer init --hosts grok,kimi
+
+# 2. Fill .homer/contracts/_draft/L0.md (six sections) + L1.json
+# 3. Human-approve L0, then freeze
+npx homer freeze --approved-by you
+
+# 4. Lease paths
+npx homer claim --paths "src/**" --owner agent-a --id c1
+
+# 5. Implementer writes .homer/evidence/c1/return.json
+# 6. Gate
+npx homer gate --claim c1
+npx homer status
+```
+
+Other commands: `release` · `validate` · `version`. Global flags: `--root <path>`, `--json`.
+
+## Host capability matrix
+
+| 宿主 | 档位 | 说明 |
+|------|------|------|
+| Grok Build CLI | **full** | 协议 + skills + 并行编排指导 |
+| Kimi Code | **skills-only** | 协议 + skills；不承诺并行 e2e |
+| 其它 | roadmap | 未测不得标 full |
+
+Full matrix and skill paths: **[SUPPORT.md](./SUPPORT.md)**.
+
+## Test
+
+```bash
+npm test          # vitest — unit + domain + CLI + gate C integration
+npm run build     # tsc → dist/
+```
+
+Gate C (evil fixtures, freeze supersede, init grok/kimi paths) lives under `tests/integration/`. CI runs on Node 20 without host binaries.
+
+## Docs
 
 | 路径 | 内容 |
 |------|------|
-| [docs/知识库/](./docs/知识库/) | 产品共识与调研 |
+| [SUPPORT.md](./SUPPORT.md) | 宿主能力矩阵 |
 | [docs/specs/](./docs/specs/) | v1 分模块实现规格 + JSON Schema |
-| [docs/plans/](./docs/plans/) | 实现计划（后续） |
+| [docs/plans/](./docs/plans/) | 实现计划（W0–W5） |
+| [docs/dogfood/](./docs/dogfood/) | 手工长程 dogfood 剧本 |
+| [docs/知识库/](./docs/知识库/) | 产品共识与调研 |
 
-## v1 能力矩阵（目标）
-
-| 宿主 | 档位 |
-|------|------|
-| Grok Build CLI | **full** |
-| Kimi Code | **skills-only** |
-| 其它 | roadmap（未测不得标 full） |
-
-## v1 CLI（规划）
+## CLI surface
 
 `init` · `freeze` · `status` · `claim` · `release` · `validate` · `gate` · `version`
 
-## 贡献
+## License
 
-在实现落地前，欢迎对 `docs/specs` 提 issue/PR 讨论协议。请遵循 MIT 许可。
+[MIT](./LICENSE) · https://github.com/Retr0-rgb-lab/Homer
