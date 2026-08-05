@@ -82,6 +82,22 @@ Gate C (evil fixtures, freeze supersede, init grok/kimi paths) lives under `test
 
 `init` · `freeze` · `status` · `claim` · `release` · `validate` · `gate` · `version`
 
+### Optional companion: `homer-meta`
+
+Self-improving **dispatch memory** lives in a separate bin and board (`.homer-meta/`). It only **reads** `.homer/` and never changes freeze/lease/gate semantics.
+
+```bash
+npx homer-meta init
+npx homer-meta prepare
+npx homer-meta wave open --id w001 --brief-id <id>
+# after homer gate:
+npx homer-meta record-outcome --claim c1 --wave w001
+npx homer-meta wave close --id w001
+npx homer-meta promote --proposal <id>   # human only
+```
+
+Specs: [`docs/specs/meta/`](./docs/specs/meta/). Homer alone remains valid without meta.
+
 ## License
 
 [MIT](./LICENSE) · https://github.com/Retr0-rgb-lab/Homer

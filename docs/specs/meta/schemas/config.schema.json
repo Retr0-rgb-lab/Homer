@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/config.schema.json",
+  "title": "Homer-meta Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "brief_max_playbooks", "brief_recent_waves", "proposal_ruleset"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "brief_max_playbooks": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "brief_recent_waves": { "type": "integer", "minimum": 0, "maximum": 50 },
+    "proposal_ruleset": { "type": "string", "minLength": 1 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "guardrails": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "path_prefix_depth": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "allow_multi_open_waves": { "type": "boolean" },
+    "strict_validate_default": { "type": "boolean" }
+  }
+}

@@ -163,3 +163,13 @@ homer gate --claim <claim-id>
 
 You own orchestration quality: freeze discipline, lease honesty, no peer chat,
 and gate as the only “done” signal.
+
+## Optional: Homer-meta (dispatch self-improvement)
+
+If `.homer-meta/config.json` exists:
+- Before drafting L0: run `homer-meta prepare` and read the brief.
+- After freeze: `homer-meta wave open` with brief_id/hash.
+- After each gate: `record-outcome` (on gate fail pass CLI JSON via --from-cli-json).
+- On claim lease conflict: `record-event --kind lease_conflict` (no fake outcome).
+- After wave: `wave close`; surface proposals to human for promote/reject.
+If meta is absent, continue as today — Homer alone is valid.

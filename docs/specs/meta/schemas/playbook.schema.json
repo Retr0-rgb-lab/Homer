@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/playbook.schema.json",
+  "title": "Homer-meta Playbook",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "playbook_id",
+    "status",
+    "kind",
+    "title",
+    "body",
+    "promoted_at",
+    "promoted_by",
+    "priority"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "playbook_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["active", "retired"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["decomposition", "path_split", "recovery"]
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "body": { "type": "string", "minLength": 1 },
+    "source_proposal_id": { "type": "string" },
+    "promoted_at": { "type": "string", "minLength": 1 },
+    "promoted_by": { "type": "string", "minLength": 1 },
+    "priority": { "type": "integer" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/stats-global.schema.json",
+  "title": "Homer-meta Stats Global",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "updated_at",
+    "waves_closed",
+    "outcomes_total",
+    "gate_passed",
+    "gate_failed",
+    "promoted_playbooks",
+    "proposals_total",
+    "proposals_promoted",
+    "proposals_rejected"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "updated_at": { "type": "string", "minLength": 1 },
+    "waves_closed": { "type": "integer", "minimum": 0 },
+    "outcomes_total": { "type": "integer", "minimum": 0 },
+    "gate_passed": { "type": "integer", "minimum": 0 },
+    "gate_failed": { "type": "integer", "minimum": 0 },
+    "promoted_playbooks": { "type": "integer", "minimum": 0 },
+    "proposals_total": { "type": "integer", "minimum": 0 },
+    "proposals_promoted": { "type": "integer", "minimum": 0 },
+    "proposals_rejected": { "type": "integer", "minimum": 0 },
+    "lease_conflicts_total": { "type": "integer", "minimum": 0 }
+  }
+}

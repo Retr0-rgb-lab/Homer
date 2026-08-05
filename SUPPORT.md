@@ -82,3 +82,14 @@ To promote a host from **skills-only** → **full**:
 - Testing gate C: [docs/specs/07-testing.md](./docs/specs/07-testing.md)  
 - Stress agents: [docs/specs/stress/06-scripted-agents.md](./docs/specs/stress/06-scripted-agents.md)  
 - Dogfood (manual long-horizon): [docs/dogfood/README.md](./docs/dogfood/README.md)  
+
+## Homer-meta (optional companion)
+
+| Binary | Board | Coupling |
+|--------|-------|----------|
+| `homer-meta` | `.homer-meta/` | **Optional (O)** — Homer alone remains valid |
+
+- Reads `.homer/` (claims, evidence, current); **never** writes contracts or claim status.
+- Strategy memory: outcomes → wave report → proposals → human **promote** → playbooks → prepare brief.
+- Specs: `docs/specs/meta/`.
+- Install skills: `homer-meta init --with-skills --hosts grok,kimi`.

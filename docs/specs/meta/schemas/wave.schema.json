@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/wave.schema.json",
+  "title": "Homer-meta Wave",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "wave_id",
+    "status",
+    "opened_at",
+    "contract_version",
+    "brief_id",
+    "brief_hash",
+    "planned_claims",
+    "dispatch_log"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "wave_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["open", "closed", "aborted"]
+    },
+    "opened_at": { "type": "string", "minLength": 1 },
+    "closed_at": { "type": "string" },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "brief_id": { "type": "string", "minLength": 1 },
+    "brief_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "planned_claims": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "dispatch_log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decomposition_summary", "parallel_groups"],
+      "properties": {
+        "decomposition_summary": { "type": "string" },
+        "parallel_groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "serial_reason": { "type": "string" },
+        "path_split_notes": { "type": "string" },
+        "d5_default_recovery": {
+          "type": "string",
+          "enum": [
+            "retry_same_claim",
+            "release_reclaim",
+            "local_replan",
+            "escalate_contract",
+            "abort",
+            "none"
+          ]
+        },
+        "lease_conflict_notes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "owner": { "type": "string" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "kind"],
+        "properties": {
+          "at": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "lease_conflict",
+              "budget",
+              "claim_exists",
+              "path_overlap_warn",
+              "other"
+            ]
+          },
+          "error_code": { "type": "string" },
+          "paths": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

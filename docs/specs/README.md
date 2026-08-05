@@ -24,6 +24,7 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | [06-init-hosts.md](./06-init-hosts.md) | 宿主 | init、skills、能力矩阵 |
 | [07-testing.md](./07-testing.md) | 测试 | 门槛 C、fixture、CI |
 | [stress/](./stress/) | **压测 Suite S** | 并发/chaos/假 agent/scale/进程 CLI（**不含** nightly dogfood） |
+| [meta/](./meta/) | **Homer-meta** | 可选伴生元层：outcome/wave/brief/stats/proposals/playbooks |
 | [schemas/](./schemas/) | JSON Schema | 机读 schema 草案 |
 
 ### Stress 子模块（`stress/`）
@@ -59,7 +60,8 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 4. `06-init-hosts.md`  
 5. `07-testing.md`  
 6. `stress/*`（压测 Suite S，在 Gate C 之后实现）  
-7. `schemas/*`  
+7. `meta/*`（Homer-meta 伴生元层；不修改 Homer gate 语义）  
+8. `schemas/*`  
 
 ## 版本
 
@@ -69,3 +71,5 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | v1.1 | 2026-08-05 | Oracle 修复 P0：freeze supersede、version 改写、glob a–l、gate 状态机、budget |
 | v1.2 | 2026-08-05 | 新增 `stress/` 压测规格（除 nightly dogfood） |
 | v1.3 | 2026-08-05 | Stress Suite S Oracle v1.1 + claim 互斥 v1.2 |
+| v1.4 | 2026-08-05 | 新增 `meta/` Homer-meta 规格（v1.0） |
+| v1.5 | 2026-08-05 | Homer-meta Oracle v1.1（gate-fail/record-event/schema） |

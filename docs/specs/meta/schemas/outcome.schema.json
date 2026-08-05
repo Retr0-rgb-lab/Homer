@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/outcome.schema.json",
+  "title": "Homer-meta Claim Outcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "wave_id",
+    "contract_version",
+    "recorded_at",
+    "gate_result"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "claim_id": { "type": "string", "minLength": 1 },
+    "wave_id": { "type": "string", "minLength": 1 },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "recorded_at": { "type": "string", "minLength": 1 },
+    "gate_result": {
+      "type": "string",
+      "enum": ["passed", "failed", "skipped", "released"]
+    },
+    "failure_class": {
+      "type": "string",
+      "enum": [
+        "path",
+        "acceptance",
+        "open_questions",
+        "lease",
+        "budget",
+        "schema",
+        "released",
+        "other"
+      ]
+    },
+    "error_code": { "type": "string" },
+    "files_touched": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "allowed_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "owner": { "type": "string" },
+    "recovery_action": {
+      "type": "string",
+      "enum": [
+        "retry_same_claim",
+        "release_reclaim",
+        "local_replan",
+        "escalate_contract",
+        "abort",
+        "none"
+      ]
+    },
+    "notes": { "type": "string" },
+    "content_fingerprint": {
+      "type": "string",
+      "description": "Optional/legacy; v1.1 stats full-rebuild does not require this field"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["from_homer", "from_cli_json", "manual"],
+      "description": "How fields were populated; aids audit"
+    }
+  }
+}
