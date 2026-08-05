@@ -31,7 +31,8 @@
 | Kimi Code (`kimi`) | `.kimi/skills/homer-orchestrate/SKILL.md`, `.kimi/skills/homer-implementer/SKILL.md` |
 | Shared (`agents`) | `.agents/skills/homer-*/` (neutral) |
 
-Default: `homer init` installs **grok + kimi**.
+Default: `homer init` installs **`agents` only** (`.agents/skills`).  
+Opt-in: `homer init --hosts agents,kimi` or `--hosts grok,kimi` for host-specific trees.
 
 Packages:
 
@@ -92,7 +93,7 @@ To promote a host from **skills-only** → **full**:
 - Reads `.homer/` (claims, evidence, current); **never** writes contracts or claim status.
 - Strategy memory: outcomes → wave report → proposals → human **promote** → playbooks → prepare brief.
 - Specs: `docs/specs/meta/`.
-- Install skills: `homer-meta init --with-skills --hosts grok,kimi`.
+- Install skills: `homer-meta init --with-skills` (default `agents`; optional `--hosts kimi,grok`).
 
 ### Suite MS (meta stress)
 

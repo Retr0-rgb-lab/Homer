@@ -12,7 +12,7 @@ export async function cmdInit(
 ): Promise<number> {
   try {
     const root = resolveRoot(g.root);
-    const hosts = (opts.hosts ?? "grok,kimi").split(",").map((s) => s.trim());
+    const hosts = (opts.hosts ?? "agents").split(",").map((s) => s.trim());
     const r = await initMeta({
       root,
       force: opts.force,

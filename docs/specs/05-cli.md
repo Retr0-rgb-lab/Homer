@@ -41,7 +41,8 @@ homer [--root <path>] [--json] <command> ...
 ### 2.2 `homer init`
 
 ```text
-homer init [--hosts grok,kimi] [--force]
+homer init [--hosts agents|grok|kimi,...] [--force]
+# default hosts: agents (writes .agents/skills only)
 ```
 
 - 创建 `.homer/` 布局（01）与 draft 模板（02）。  

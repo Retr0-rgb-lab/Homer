@@ -19,14 +19,15 @@ Drive a small multi-claim feature through the control plane: freeze a contract, 
 ```bash
 mkdir demo-homer && cd demo-homer
 git init
-npx @pelec/homer init --hosts grok,kimi
+npx @pelec/homer init
+# optional Kimi path: npx @pelec/homer init --hosts agents,kimi
 ```
 
 Confirm:
 
 - `.homer/` layout  
-- Grok: `.agents/skills/homer-orchestrate/SKILL.md`  
-- Kimi: `.kimi/skills/homer-implementer/SKILL.md`
+- Skills: `.agents/skills/homer-orchestrate/SKILL.md` (and implementer)  
+- Kimi-only tree only if you passed `--hosts …,kimi`
 
 ### 2. Draft contract (human-approved L0)
 

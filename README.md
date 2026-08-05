@@ -38,9 +38,10 @@ node bin/homer.js --help
 ## Quickstart
 
 ```bash
-# 1. Initialize board + host skills (default: grok + kimi)
+# 1. Initialize board + skills under .agents/skills (default)
 npx homer init
-# or: npx homer init --hosts grok,kimi
+# optional: also install Kimi/Grok host trees
+# npx homer init --hosts agents,kimi,grok
 
 # 2. Fill .homer/contracts/_draft/L0.md (six sections) + L1.json
 # 3. Human-approve L0, then freeze

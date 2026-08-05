@@ -75,14 +75,20 @@ describe("initProject", () => {
     });
   });
 
-  it("default hosts are grok and kimi", () => {
+  it("default hosts are agents only (no .kimi)", () => {
     initProject({ root });
     expect(
       existsSync(join(root, ".agents/skills/homer-orchestrate/SKILL.md")),
     ).toBe(true);
     expect(
-      existsSync(join(root, ".kimi/skills/homer-implementer/SKILL.md")),
+      existsSync(join(root, ".agents/skills/homer-implementer/SKILL.md")),
     ).toBe(true);
+    expect(existsSync(join(root, ".kimi/skills"))).toBe(false);
+    const config = JSON.parse(
+      readFileSync(join(root, ".homer/config.json"), "utf8"),
+    );
+    expect(config.hosts).toEqual(["agents"]);
+    expect(config.default_host).toBe("agents");
   });
 
   it("agents host installs under .agents/skills", () => {
@@ -107,7 +113,7 @@ describe("initProject", () => {
     expect(() => validateL1(l1Raw)).not.toThrow();
   });
 
-  it("orchestrate skill contains freeze, gate, claim, no-peer language", () => {
+  it("orchestrate skill contains freeze, gate, claim, no-peer, contract paths", () => {
     initProject({ root, hosts: ["grok"] });
     const text = readFileSync(
       join(root, ".agents/skills/homer-orchestrate/SKILL.md"),
@@ -118,6 +124,8 @@ describe("initProject", () => {
     expect(text).toMatch(/homer claim/i);
     expect(text).toMatch(/human/i);
     expect(text).toMatch(/peer/i);
+    expect(text).toContain(".homer/contracts/_draft/L0.md");
+    expect(text).toContain(".homer/contracts/_draft/L1.json");
     expect(text).toMatch(/full/i);
     expect(text).toMatch(/skills-only|sequential/i);
     expect(text).toMatch(/return\.json/);

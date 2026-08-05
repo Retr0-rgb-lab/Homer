@@ -29,6 +29,14 @@ Always obey the same freeze → claim → evidence → gate protocol regardless 
 1. **Human L0 approve** — Do not run `homer freeze` until a human has reviewed
    and approved the draft L0 (six slots). Record intent in process; CLI uses
    `meta.approved_by` (default `human`).
+   **When asking the human to approve (or “can we freeze / is this spec OK?”),
+   always list the concrete repo-relative paths** of every contract artifact
+   they must open—at minimum:
+   - `.homer/contracts/_draft/L0.md`
+   - `.homer/contracts/_draft/L1.json`
+   Prefer absolute paths if the host provides a known repo root. Optionally
+   paste a short L0 summary, but **paths are mandatory**—never ask for
+   approval without saying where the files live.
 2. **`homer freeze` before work** — No claims, packets, or implementer coding
    against an unfrozen board. If there is no `contracts/current.json`, freeze
    first.
@@ -67,8 +75,31 @@ freeze rewrites it.
 
 ### 2. Human approve, then freeze
 
-- Present L0 (and key L1 bits) to the human.
-- After explicit approval, run:
+Before asking for approval, ensure drafts exist, then **stop and ask the human**
+with a message that includes:
+
+1. **What you need** (e.g. approve L0 six slots / freeze this contract version)
+2. **Where to read** (required paths, use a list or table):
+   - L0: `.homer/contracts/_draft/L0.md`
+   - L1: `.homer/contracts/_draft/L1.json`
+   - If re-freezing after edits: also note that freeze will write under
+     `.homer/contracts/vNNN/` and update `.homer/contracts/current.json`
+3. Optional: 5–10 line summary of goals / red lines / acceptance—not a substitute
+   for the path list
+
+Example shape (adapt wording; **keep the paths**):
+
+```text
+Please review and approve L0 before I freeze.
+
+Contract files:
+- L0 (human checklist): .homer/contracts/_draft/L0.md
+- L1 (machine contract): .homer/contracts/_draft/L1.json
+
+Reply approve (and preferred --approved-by name if any) or request edits.
+```
+
+- After **explicit** approval, run:
 
 ```bash
 homer freeze
@@ -153,7 +184,7 @@ homer gate --claim <claim-id>
 
 | Step | Command |
 |------|---------|
-| Init board + skills | `homer init --hosts grok,kimi` |
+| Init board + skills | `homer init` (default: `.agents/skills`; optional `--hosts kimi,grok`) |
 | Freeze after human L0 approve | `homer freeze` |
 | Status | `homer status` |
 | Lease paths | `homer claim --paths ... --owner ...` |

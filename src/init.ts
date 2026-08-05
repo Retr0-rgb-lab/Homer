@@ -28,7 +28,8 @@ export interface InitProjectResult {
   created: string[];
 }
 
-const DEFAULT_HOSTS: InitHost[] = ["grok", "kimi"];
+/** Neutral project skills only; opt-in kimi/grok via --hosts. */
+const DEFAULT_HOSTS: InitHost[] = ["agents"];
 
 const SKILL_NAMES = ["homer-orchestrate", "homer-implementer"] as const;
 
@@ -140,7 +141,11 @@ subagents. See installed host skills (\`homer-orchestrate\`, \`homer-implementer
 
 function buildConfig(hosts: InitHost[]): HomerConfig {
   const default_host =
-    hosts.includes("grok") ? "grok" : hosts[0] ?? "grok";
+    hosts.includes("agents")
+      ? "agents"
+      : hosts.includes("grok")
+        ? "grok"
+        : (hosts[0] ?? "agents");
   return {
     schema_version: 1,
     hosts: [...hosts],
@@ -151,7 +156,8 @@ function buildConfig(hosts: InitHost[]): HomerConfig {
 
 /**
  * Initialize a Homer project under `root`: `.homer/` layout, draft L0/L1 templates,
- * and host skill installs (Grok/agents → `.agents/skills`, Kimi → `.kimi/skills`).
+ * and host skill installs. Default host is `agents` → `.agents/skills` only;
+ * pass `kimi` / `grok` to also install host-specific trees (Kimi → `.kimi/skills`).
  *
  * Without `force`, existing files are skipped (never wipe frozen contract versions).
  */

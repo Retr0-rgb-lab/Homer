@@ -70,7 +70,10 @@ export async function runCli(
   program
     .command("init")
     .description("initialize .homer/ board layout")
-    .option("--hosts <list>", "comma-separated hosts: grok,kimi,agents")
+    .option(
+      "--hosts <list>",
+      "comma-separated hosts: agents,grok,kimi (default: agents)",
+    )
     .option("--force", "overwrite existing draft/config when present", false)
     .action((cmdOpts: { hosts?: string; force?: boolean }) => {
       action = cmdInit(globals(), cmdOpts);

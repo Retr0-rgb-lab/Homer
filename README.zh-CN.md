@@ -38,9 +38,10 @@ node bin/homer.js --help
 ## 快速开始
 
 ```bash
-# 1. Initialize board + host skills (default: grok + kimi)
+# 1. 初始化黑板 + skill（默认写入 .agents/skills）
 npx homer init
-# or: npx homer init --hosts grok,kimi
+# 可选：同时安装 Kimi / Grok 宿主目录
+# npx homer init --hosts agents,kimi,grok
 
 # 2. Fill .homer/contracts/_draft/L0.md (six sections) + L1.json
 # 3. Human-approve L0, then freeze

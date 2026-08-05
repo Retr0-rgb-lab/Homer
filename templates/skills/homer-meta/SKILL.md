@@ -16,7 +16,9 @@ If `.homer-meta/config.json` exists (or user asked for meta):
 
 1. `homer-meta prepare` before drafting L0
 2. Read brief d1/d2/d5 hints
-3. Human L0 approve → `homer freeze`
+3. Human L0 approve → `homer freeze`  
+   When asking the human to approve, always give paths:  
+   `.homer/contracts/_draft/L0.md` and `.homer/contracts/_draft/L1.json`
 4. `homer-meta wave open --id <w> --brief-id <b> --claims ...`
 5. `homer claim` + implementers (do **not** give implementers write access to `.homer-meta/**`)
 6. After each `homer gate --json`:

@@ -42,7 +42,7 @@ export async function runMetaCli(argv: string[]): Promise<number> {
     .description("Initialize .homer-meta/")
     .option("--force", "overwrite config/templates", false)
     .option("--with-skills", "install skills", false)
-    .option("--hosts <list>", "hosts for skills", "grok,kimi")
+    .option("--hosts <list>", "hosts for skills", "agents")
     .action(async (opts: { force?: boolean; withSkills?: boolean; hosts?: string }) => {
       process.exitCode = await cmdInit(globalOpts(), opts);
     });

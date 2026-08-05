@@ -116,7 +116,7 @@ export async function initMeta(opts: {
   }
 
   if (opts.withSkills) {
-    installSkills(opts.root, opts.hosts ?? ["grok", "kimi"], opts.force);
+    installSkills(opts.root, opts.hosts ?? ["agents"], opts.force);
   }
 
   return { created: !existed || Boolean(opts.force) };

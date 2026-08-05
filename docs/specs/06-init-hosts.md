@@ -75,7 +75,7 @@ v1 至少安装 skill 包：
 
 ## 6. 验收
 
-- [ ] `homer init --hosts grok,kimi` 创建两边 skill 文件  
+- [ ] `homer init`（默认 `agents`）只写 `.agents/skills`；`--hosts grok,kimi` 可创建两边 skill 文件  
 - [ ] 矩阵文档与实现一致  
 - [ ] orchestrate skill 含「禁 peer」「须 freeze」明文  
 
