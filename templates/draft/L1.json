@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "version": "v001",
+  "title": "Example contract title",
+  "interfaces": [
+    {
+      "name": "exampleApi",
+      "signature": "exampleApi(input: string): Promise<void>",
+      "note": "Replace with real interfaces; freeze rewrites version."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "acc-unit",
+      "command": "npm test",
+      "expect": { "exit_code": 0 }
+    }
+  ],
+  "allowed_paths": ["src/**", "tests/**"],
+  "forbidden_paths": [".homer/contracts/**"],
+  "single_owner_paths": ["package-lock.json"],
+  "budget": { "max_claims": 8 },
+  "stop_conditions": [
+    "Any forbidden path touched",
+    "open_questions non-empty without human decision"
+  ],
+  "notes": "Draft template from homer init. Edit before freeze."
+}
