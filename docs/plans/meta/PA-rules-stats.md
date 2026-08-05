@@ -13,7 +13,7 @@
 
 ## Global Constraints
 
-- Node ≥ 20; package `@retr0-rgb-lab/homer`
+- Node ≥ 20; package `@pelec/homer`
 - Do not modify Homer `src/gate.ts` / `src/freeze.ts` / `src/claim.ts`
 - Meta only writes under `.homer-meta/`
 - No LLM / no network in tests

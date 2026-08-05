@@ -54,7 +54,7 @@
 | 项 | 值 |
 |----|-----|
 | 仓库 | 与 Homer 同 monorepo（`feat` 分支可合入） |
-| Package | 同 `@retr0-rgb-lab/homer` **增加** bin（或后续拆 `@retr0-rgb-lab/homer-meta`；v1 同包双 bin） |
+| Package | 同 `@pelec/homer` **增加** bin（或后续拆 `@pelec/homer-meta`；v1 同包双 bin） |
 | Binary | `homer-meta` |
 | Language | TypeScript, Node ≥ 20 |
 | Homer 依赖 | 运行时 **只读** 文件系统上的 `.homer/`；**不** import 改写 Homer gate 逻辑 |

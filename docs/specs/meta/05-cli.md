@@ -2,7 +2,7 @@
 
 > 日期: 2026-08-05  
 > Binary: `homer-meta`  
-> Package: `@retr0-rgb-lab/homer`（同包双 bin）  
+> Package: `@pelec/homer`（同包双 bin）  
 > Oracle: v1.1 record-event / set-claims / from-cli-json / init --with-skills  
 
 ---

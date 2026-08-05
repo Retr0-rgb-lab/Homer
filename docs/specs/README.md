@@ -49,7 +49,7 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | 项 | 值 |
 |----|-----|
 | Language | TypeScript, Node.js ≥ 20 |
-| Package name (locked for v1) | `@retr0-rgb-lab/homer` |
+| Package name (locked for v1) | `@pelec/homer` |
 | Binary | `homer` |
 | License | MIT |
 

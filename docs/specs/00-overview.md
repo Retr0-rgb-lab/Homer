@@ -50,7 +50,7 @@ Homer 是一个 **TypeScript CLI 控制面**：用冻结契约（L0/L1）、文�
 
 ### 2.1 仓库与工程基座
 
-- MIT `LICENSE`、根 `README.md`、`package.json`（`@retr0-rgb-lab/homer`）、TS 工程、`bin/homer`  
+- MIT `LICENSE`、根 `README.md`、`package.json`（`@pelec/homer`）、TS 工程、`bin/homer`  
 - `src/` 核心库：paths、schema load、lease 算法、gate 引擎、fs 原子写  
 - 运行时 schema：npm 包内 `schemas/`（或 `dist/schemas/`）与 `docs/specs/schemas` 保持同步；单测 assert 关键键 required 字段一致 
 
@@ -135,7 +135,7 @@ Parallel only if path leases disjoint.
 
 ## 6. 验收标准（v1 产品）
 
-- [ ] `@retr0-rgb-lab/homer` 可安装，`homer version` 可用  
+- [ ] `@pelec/homer` 可安装，`homer version` 可用  
 - [ ] `homer init` 创建 `.homer/` 并安装 Grok + Kimi skills  
 - [ ] `homer freeze` 拒绝缺 L0 槽位/非法 L1  
 - [ ] `homer claim` 拒绝路径重叠与 single_owner 冲突  

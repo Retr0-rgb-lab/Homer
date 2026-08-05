@@ -1,7 +1,7 @@
 # Module 05 — CLI Surface — Spec v1.1
 
 > 日期: 2026-08-05  
-> 包名: `@retr0-rgb-lab/homer`  
+> 包名: `@pelec/homer`  
 > Binary: `homer`  
 
 ---

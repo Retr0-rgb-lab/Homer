@@ -52,7 +52,7 @@
 ## Global constraints (all plans)
 
 - Spec authority: `docs/specs/**` v1.1  
-- Package: `@retr0-rgb-lab/homer`, bin `homer`, Node ≥ 20, TypeScript  
+- Package: `@pelec/homer`, bin `homer`, Node ≥ 20, TypeScript  
 - License: MIT  
 - Exit codes: 0/1/2/3/4 per `05-cli.md`  
 - No LLM spawn in CLI; no peer agent chat  

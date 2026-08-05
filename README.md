@@ -6,16 +6,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-**Package:** [`@retr0-rgb-lab/homer`](https://www.npmjs.com/package/@retr0-rgb-lab/homer) · **CLI:** `homer` · **Node:** ≥ 20
+**Package:** [`@pelec/homer`](https://www.npmjs.com/package/@pelec/homer) · **CLI:** `homer` · **Node:** ≥ 20
 
 ## Install
 
 ```bash
 # one-shot
-npx @retr0-rgb-lab/homer --help
+npx @pelec/homer --help
 
 # or project dependency
-npm install -D @retr0-rgb-lab/homer
+npm install -D @pelec/homer
 npx homer --help
 ```
 

@@ -9,7 +9,7 @@ Drive a small multi-claim feature through the control plane: freeze a contract, 
 ## Prerequisites
 
 - Node ≥ 20  
-- Homer available: `npx @retr0-rgb-lab/homer` or local `node bin/homer.js` after `npm run build`  
+- Homer available: `npx @pelec/homer` or local `node bin/homer.js` after `npm run build`  
 - Optional host: Grok Build CLI (full) or Kimi Code (skills-only)
 
 ## Scenario: “add a tiny util + test”
@@ -19,7 +19,7 @@ Drive a small multi-claim feature through the control plane: freeze a contract, 
 ```bash
 mkdir demo-homer && cd demo-homer
 git init
-npx @retr0-rgb-lab/homer init --hosts grok,kimi
+npx @pelec/homer init --hosts grok,kimi
 ```
 
 Confirm:
@@ -39,8 +39,8 @@ Edit `.homer/contracts/_draft/L0.md` (six sections filled) and `L1.json`:
 ### 3. Freeze
 
 ```bash
-npx @retr0-rgb-lab/homer freeze --approved-by you
-npx @retr0-rgb-lab/homer status
+npx @pelec/homer freeze --approved-by you
+npx @pelec/homer status
 ```
 
 Expect `v001` and no active claims.
@@ -48,9 +48,9 @@ Expect `v001` and no active claims.
 ### 4. Claim paths (orchestrate skill / human)
 
 ```bash
-npx @retr0-rgb-lab/homer claim --paths "src/**" --owner agent-impl --id util
+npx @pelec/homer claim --paths "src/**" --owner agent-impl --id util
 # optional second non-overlapping claim:
-npx @retr0-rgb-lab/homer claim --paths "tests/**" --owner agent-test --id tests
+npx @pelec/homer claim --paths "tests/**" --owner agent-test --id tests
 ```
 
 **full (Grok):** spawn one subagent per claim with cold-start under `.homer/packets/<id>/`.  
@@ -70,9 +70,9 @@ For each claim:
 ### 6. Gate
 
 ```bash
-npx @retr0-rgb-lab/homer gate --claim util
-npx @retr0-rgb-lab/homer gate --claim tests
-npx @retr0-rgb-lab/homer status
+npx @pelec/homer gate --claim util
+npx @pelec/homer gate --claim tests
+npx @pelec/homer status
 ```
 
 Expect claims `completed` when packets are honest.
