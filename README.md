@@ -1,12 +1,18 @@
 # Homer
+![alt text](image.png)
 
 **Homer：把 coding agents 在长程任务里用契约与门禁连接起来的控制面。**
 
-> 灵感来自古希腊吟游诗人 Homer——把长程叙事接续成篇；内核是 **Jointer**：连接的是契约与门禁，不是 agent 群聊。
+
+本项目旨在解决：长程任务中主 agent 拆派多个 sub agent 时，缺少可冻结契约与路径门禁，导致互相改接口、抢写同一路径、验收只靠聊天无法机检。
+
+可选层 **Homer-meta** 实现派发策略的自我进化。
+
+> 灵感来自古希腊吟游诗人 Homer——把长程叙事接续成篇；内核是 **Jointer**，保证 sub agents 任务执行的责任分离与质量监控。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-**Package:** [`@pelec/homer`](https://www.npmjs.com/package/@pelec/homer) · **CLI:** `homer` · **Node:** ≥ 20
+**Package:** [`@pelec/homer`](https://www.npmjs.com/package/@pelec/homer) · **CLI:** `homer` · `homer-meta` · **Node:** ≥ 20
 
 ## Install
 
@@ -82,21 +88,32 @@ Gate C (evil fixtures, freeze supersede, init grok/kimi paths) lives under `test
 
 `init` · `freeze` · `status` · `claim` · `release` · `validate` · `gate` · `version`
 
-### Optional companion: `homer-meta`
+### Optional companion: `homer-meta`（派发自我进化）
 
-Self-improving **dispatch memory** lives in a separate bin and board (`.homer-meta/`). It only **reads** `.homer/` and never changes freeze/lease/gate semantics.
+Homer 本身是 **one-shot 控制面**：gate 后 evidence 归档，不自动改进下一波怎么派活。  
+**Homer-meta** 在独立黑板 `.homer-meta/` 上跑外环，让主 agent **越用越会拆任务**：
+
+| 环节 | 做什么 |
+|------|--------|
+| `prepare` | 汇总 stats + active playbooks → 生成 planner **brief**（D1 分解 / D2 路径切分 / D5 失败恢复提示） |
+| `wave open` → outcomes → `wave close` | 绑定 brief，记录 claim 成败与 lease 冲突，产出 wave report（M1–M3）与 **proposals** |
+| `promote` / `reject` | **仅人**把 proposal 升为 playbook（C2：永不 auto-promote） |
+| 下一波 `prepare` | brief 注入已 promote 的 playbook → 少重复踩坑 |
+
+它只 **读** `.homer/`，**不改写** contracts / freeze / lease / gate。不用 meta 时 Homer 单独可用。
 
 ```bash
 npx homer-meta init
-npx homer-meta prepare
-npx homer-meta wave open --id w001 --brief-id <id>
+npx homer-meta prepare                          # brief for next wave
+npx homer-meta wave open --id w001 --brief-id <id> --claims c1
 # after homer gate:
 npx homer-meta record-outcome --claim c1 --wave w001
-npx homer-meta wave close --id w001
-npx homer-meta promote --proposal <id>   # human only
+npx homer-meta wave close --id w001             # proposals appear
+npx homer-meta promote --proposal <id>          # human only
+npx homer-meta prepare                          # playbooks_applied in new brief
 ```
 
-Specs: [`docs/specs/meta/`](./docs/specs/meta/). Homer alone remains valid without meta.
+规格：[`docs/specs/meta/`](./docs/specs/meta/) · 手工剧本：[`docs/dogfood/meta.md`](./docs/dogfood/meta.md)
 
 ## License
 
