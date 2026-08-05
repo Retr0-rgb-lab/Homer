@@ -1,13 +1,75 @@
-# Plans
+# Homer v1 Implementation Plans
 
-实现计划与里程碑放此处。
+> **For agentic workers:** Use plan files below. Follow TDD, frequent commits. Specs: `docs/specs/` **v1.1**.
 
-当前状态：产品 grilling 共识已写入 [../知识库/](../知识库/)，**实现尚未排期文件化**。
+**Goal:** Ship Homer TypeScript CLI control plane (freeze / claim / gate / init) with test gate C.
 
-建议 v1 里程碑顺序（草案，未锁定）：
+## Wave graph (parallelism)
 
-1. Schema + 纯 CLI 核心（freeze/claim/gate）+ 单元测试  
-2. `.homer/` 布局 + fixture 反回归  
-3. `init` + Grok skills（full 路径）  
-4. Kimi skills-only  
-5. 文档、能力矩阵、dogfood 案例、发版  
+```text
+        ┌─────────────┐
+        │ W0 Scaffold │  sequential first
+        └──────┬──────┘
+               │
+       ┌───────┴───────┐
+       ▼               ▼
+ ┌───────────┐   ┌───────────┐
+ │ W1a Paths │   │ W1b L0 +  │  PARALLEL (disjoint files)
+ │ + Lease   │   │ Schema/FS │
+ └─────┬─────┘   └─────┬─────┘
+       └───────┬───────┘
+               ▼
+        ┌─────────────┐
+        │ W2 Domain   │  freeze, claim, gate, validate, board
+        └──────┬──────┘
+               │
+       ┌───────┴───────┐
+       ▼               ▼
+ ┌───────────┐   ┌───────────┐
+ │ W3 CLI    │   │ W4 Init + │  PARALLEL after W2
+ │ commands  │   │ Skills    │  (W4 only needs board/init APIs
+ └─────┬─────┘   └─────┬─────┘   from W2; can start once
+       └───────┬───────┘         freeze/claim/gate exist)
+               ▼
+        ┌─────────────┐
+        │ W5 Fixture  │  integration + SUPPORT + dogfood + CI
+        │ + polish    │
+        └─────────────┘
+```
+
+## Plan files
+
+| Wave | File | Owns (exclusive) |
+|------|------|------------------|
+| W0 | [2026-08-05-w0-scaffold.md](./2026-08-05-w0-scaffold.md) | `package.json`, `tsconfig*`, `vitest`, `src/index.ts`, `bin/` |
+| W1a | [2026-08-05-w1a-paths-lease.md](./2026-08-05-w1a-paths-lease.md) | `src/paths.ts`, `src/lease.ts`, unit tests |
+| W1b | [2026-08-05-w1b-schema-l0-fs.md](./2026-08-05-w1b-schema-l0-fs.md) | `src/errors.ts`, `src/types.ts`, `src/schema.ts`, `src/l0.ts`, `src/fsutil.ts`, `schemas/` package copy |
+| W2 | [2026-08-05-w2-domain.md](./2026-08-05-w2-domain.md) | `src/board.ts`, `src/freeze.ts`, `src/claim.ts`, `src/gate.ts`, `src/validate.ts` |
+| W3 | [2026-08-05-w3-cli.md](./2026-08-05-w3-cli.md) | `src/cli.ts`, `src/commands/*` |
+| W4 | [2026-08-05-w4-init-skills.md](./2026-08-05-w4-init-skills.md) | `src/init.ts`, `templates/skills/**` |
+| W5 | [2026-08-05-w5-integration.md](./2026-08-05-w5-integration.md) | `tests/integration/**`, `SUPPORT.md`, CI, dogfood doc |
+
+## Global constraints (all plans)
+
+- Spec authority: `docs/specs/**` v1.1  
+- Package: `@retr0-rgb-lab/homer`, bin `homer`, Node ≥ 20, TypeScript  
+- License: MIT  
+- Exit codes: 0/1/2/3/4 per `05-cli.md`  
+- No LLM spawn in CLI; no peer agent chat  
+- Test runner: vitest  
+- Working directory: repo root `E:\学习软件\AI\Homer` (or clone)  
+- Branch: prefer `feat/v1-cli` from `main` (do not force-push main without review if others push)  
+- Commits: conventional (`feat:`, `test:`, `chore:`)  
+- After each wave: `npm test` green  
+
+## Progress ledger
+
+Track completion in `.superpowers/sdd/progress.md` if using SDD, or update this README checkboxes:
+
+- [ ] W0  
+- [ ] W1a  
+- [ ] W1b  
+- [ ] W2  
+- [ ] W3  
+- [ ] W4  
+- [ ] W5  
