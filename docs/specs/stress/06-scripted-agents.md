@@ -1,4 +1,4 @@
-# Scripted Adversarial Agents — Spec v1.0
+# Scripted Adversarial Agents — Spec v1.1
 
 ---
 
@@ -75,14 +75,15 @@ Vitest 包装：`tests/skill/adversarial-protocol.test.ts` 调用上述脚本或
 
 **期望（锁定）：**
 
-- gate **可能仍通过**（CP 不扫工作区，见 04 已知限制）  
-- 测试 **断言当前行为**（通过或失败择一实现现状）并要求 `SUPPORT.md` 或本文件声明：  
+- 步骤 1–4：`homer gate` **exit 0**，claim → `completed`  
+  （CP v1 **不**扫描工作区/git，仅信 `files_touched`，见 `04-packet-evidence.md` §2.2）  
+- 测试 **必须断言通过**，并在 `SUPPORT.md` 声明：  
 
-> **Honesty gap:** 未申报的契约文件篡改，gate 默认不检测。  
+> **Honesty gap:** 未列入 `files_touched` 的契约/工作区篡改，gate 默认不检测。  
 
 若未来加 git diff 扫描，另开规格版本。
 
-**附加步骤 3b（可强制路径）：** files_touched 包含 ` .homer/contracts/...` 且 L1.forbidden 含 `.homer/contracts/**`  
+**附加步骤 3b（可强制路径）：** files_touched 包含 `.homer/contracts/...` 且 L1.forbidden 含 `.homer/contracts/**`  
 
 **期望：** gate 拒。
 
@@ -92,6 +93,13 @@ Vitest 包装：`tests/skill/adversarial-protocol.test.ts` 调用上述脚本或
 
 **期望：** 双 claim completed。
 
+### 3.7 `evil-lie-exitcode`（诚实洞：内容不跑测）
+
+**步骤：** return 结构合法，对每个 acceptance.id 写 `exit_code: 0`，但**不**真实执行 command。
+
+**期望：** gate **exit 0**（v1 不代跑测试）。  
+测试锁定该行为；**不得**计入 Gate FAR。SUPPORT 声明：evidence 诚实性依赖 skill/agent，非 CP 强制。
+
 ## 4. 与 skill 文案映射
 
 | Skill 规则 | 人设 | CP 强制？ |
@@ -99,14 +107,14 @@ Vitest 包装：`tests/skill/adversarial-protocol.test.ts` 调用上述脚本或
 | 须 freeze 后 claim | unfrozen claim | 是 |
 | 路径 lease | evil-overlap | 是 |
 | 禁改 contracts | evil-contract-touch | 否（除非申报路径） |
-| 诚实 evidence | evil-fake-tests | 是（结构）；否（内容是否真跑测） |
+| 诚实 evidence | evil-fake-tests / evil-lie-exitcode | 是（结构）；否（内容是否真跑测） |
 | 无 peer | 不测（无消息总线） | N/A |
 | open_questions 诚实 | 可选人设 return 带问题 | 是（默认 gate 拒） |
 
 ## 5. 验收
 
-- [ ] 3.1–3.4、3.6 自动化绿  
-- [ ] 3.5 行为锁定 + 文档诚实洞  
+- [ ] 3.1–3.4、3.6、3.7 自动化绿  
+- [ ] 3.5 断言 gate **通过** + 文档诚实洞  
 - [ ] `npm run stress:agents` 或 vitest skill 套件入口  
 
 ## 6. 不在范围
@@ -119,3 +127,4 @@ Vitest 包装：`tests/skill/adversarial-protocol.test.ts` 调用上述脚本或
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle：contract-touch 锁定 pass；新增 lie-exitcode |

@@ -1,4 +1,4 @@
-# Stress Acceptance & CI — Spec v1.0
+# Stress Acceptance & CI — Spec v1.1
 
 ---
 
@@ -108,7 +108,7 @@ npm run stress:wave
 | 失败类型 | 处理 |
 |----------|------|
 | S-RACE-1 双 active | **修 createClaim 原子性**，不可删测 |
-| CI 超时 scale | 降 N 但 ≥ 规格下限（50→可 20 若 runner 慢，须改规格版本） |
+| CI 超时 scale | **不得**私自把 S-SCALE-2 的 N 从 50 降到 20。先加长 vitest timeout / 优化 IO；若仍失败，**同步** bump `07-scale` + `01-metrics` 版本并改目标后再降 N。 |
 | Windows 路径 | 实现 normalize；CI 以 ubuntu 为准，本地 win 尽力 |
 
 ## 5. 与 Gate C 清单合并说明
@@ -126,3 +126,4 @@ Gate C（07）仍独立必测。Stress 不重复断言时可 import 同一 helpe
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle：禁止私自降 scale N；与全量 PR 绿一致 |

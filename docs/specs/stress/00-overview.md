@@ -1,4 +1,4 @@
-# Stress Suite S — Overview — Spec v1.0
+# Stress Suite S — Overview — Spec v1.1
 
 > 日期: 2026-08-05  
 > 前置: 产品 v1.1 控制面已实现；Gate C 主体已绿  
@@ -26,14 +26,12 @@
 | Unit + Domain + Gate C | C | 高 | `07-testing.md` | 必绿 |
 | Disk fixtures | S-FIX | 高 | `02-fixtures.md` | 必绿 |
 | Process CLI harness | S-CLI | 高 | `03-cli-process.md` | 必绿（smoke） |
-| Concurrency / race | S-RACE | 高* | `04-concurrency.md` | 必绿（见 09 稳定性条款） |
+| Concurrency / race | S-RACE | 高 | `04-concurrency.md` | 必绿；失败则修 claim 互斥（`03` v1.2） |
 | Chaos board/FS | S-CHAOS | 高 | `05-chaos.md` | 必绿 |
 | Scripted agents | S-AGENT | 高 | `06-scripted-agents.md` | 必绿 |
 | Scale | S-SCALE | 高 | `07-scale.md` | 必绿（有时限） |
 | Skill content | S-SKILL | 高 | `08-skill-content.md` | 必绿 |
 | Real host dogfood | — | 低 | `docs/dogfood/` | **本套件排除** |
-
-\* 若竞态暴露实现 TOCTOU 且尚未修复，规范要求：**测试必须存在且失败即修**，或先修 claim 原子性再绿——不允许长期 skip 无跟踪。
 
 ## 3. 危害目录（Hazard Catalog）
 
@@ -62,7 +60,7 @@
 | P2 进程边界 | bin 入口、`--root`、JSON 退出码 | `scripts/stress`, spawn helper |
 | P3 经济代理 | packet 字节、再 claim 次数（无 LLM） | scale + agent 脚本指标钩子 |
 
-**P2 真宿主不在本 suite。**
+**真宿主 dogfood / 真模型 API 不在本 suite**（与平面 P2「进程边界」无关）。
 
 ## 5. 仓库落盘布局（规范）
 
@@ -112,12 +110,13 @@ scripts/
 | S0 | helpers 抽取 + load-fixture | 现有 tests | 0.5d |
 | S1 | fixtures 五 evil + green-wave-2claim | S0 | 0.5–1d |
 | S2 | process CLI smoke + run-wave | S1 | 0.5d |
-| S3 | concurrent-claim + 原子性修复（若失败） | S0 | 1d |
+| S3a | 产品 `createClaim` 互斥（`03` v1.2） | S0 | 0.5–1d |
+| S3b | concurrent-claim S-RACE-1..3 转绿 | S3a | 0.5–1d |
 | S4 | chaos-board | S0 | 0.5d |
 | S5 | scripted agents + skill content | S1 | 1d |
 | S6 | scale + npm scripts + CI job | S3–S5 | 0.5d |
 
-S3 与 S4、S5 在 helpers 稳定后可并行（文件不交：stress vs skill vs chaos）。
+S3a 完成后 S3b 串行；S4 与 S5 在 helpers 稳定后可与 S3b 并行（文件不交）。
 
 ## 7. 验收（本 overview）
 
@@ -138,3 +137,4 @@ S3 与 S4、S5 在 helpers 稳定后可并行（文件不交：stress vs skill v
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle REVISE 合入：产品互斥 must、A' only、race oracle、P1 锁定 |

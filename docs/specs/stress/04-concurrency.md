@@ -1,4 +1,4 @@
-# Concurrency / Race Stress — Spec v1.0
+# Concurrency / Race Stress — Spec v1.1
 
 ---
 
@@ -44,16 +44,19 @@ Agent B: listActive → check conflicts → write claim-b   # 若交错，可能
 homer --root R --json claim --paths src/race-target.ts --owner racer-i --id claim-race-i
 ```
 
-### 2.4 Oracle
+### 2.4 Oracle（全部必须满足）
 
 扫描 `.homer/claims/*.json`：
 
-1. `status===active && contract_version===current` 且 `conflicts(allowed, [path])` 的 claim 数量 **== 1**  
-2. 退出码为 0 的进程数 **== 1**  
-3. 退出码为 4 且 code 为 `CLAIM_CONFLICT`（或等价）的进程数 **== N-1**  
+1. **Hard：** `status===active && contract_version===current` 且与 `path` 冲突的 claim 数 **== 1**  
+   （若 >1 → 测试失败；实现必须按 `03-claim-lease` §3.1 互斥修复，禁止 skip。）  
+2. **Hard：** 退出码为 **0** 的进程数 **== 1**  
+3. **Hard：** 其余 **N-1** 个进程退出码 **≠ 0**  
+4. **Should（JSON）：** 可解析的失败进程 `code === "CLAIM_CONFLICT"`；
+   若引入锁忙错误码，须先写入 `05-cli` 稳定枚举后再允许。  
 
-若 (1) 失败 → **测试失败**（实现 bug）。  
-允许短暂重试整场最多 2 次仅当 OS 调度极端（须在测试注释说明）；默认 0 重试。
+**重试：** CI / `npm run stress:race` **禁止**整场自动重试（0 retries）。
+本地调试可用环境变量，但不得作为默认通过条件。
 
 ### 2.5 实现交付
 
@@ -116,3 +119,4 @@ Oracle：freeze 后无旧 version active；新 claim 仅 current version。
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿；失败则修 claim 原子性 |
+| v1.1 | Oracle：oracle 四条 hard/should；CI 0 retries |

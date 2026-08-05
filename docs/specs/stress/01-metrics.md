@@ -1,4 +1,4 @@
-# Stress Metrics — Spec v1.0
+# Stress Metrics — Spec v1.1
 
 > 关联: 全部 stress 模块的数值目标  
 
@@ -71,7 +71,7 @@
 | **Skill structure pass** | 必选章节/关键词/frontmatter 存在 | 100% |
 | **Init fidelity** | init 输出 skill 与 template 内容哈希一致（无 force 覆盖策略下） | 100% 对新装文件 |
 | **Enforced-rule catch rate** | 假 agent 违规且 **CP 可观测** 时被拒 | 100% |
-| **Honesty gap documented** | 假 green evidence（谎报 exit 0）gate 仍过 | **必须有测试锁定行为** + SUPPORT 声明，不设为 0 FAR（因 CP 设计不跑真测试） |
+| **Honesty gap documented** | 假 green evidence（谎报 exit 0）gate 仍过 | **必须有测试锁定行为**（`evil-lie-exitcode`）+ SUPPORT 声明，**不计入** Gate FAR |
 
 ## 8. Token / 成本代理（无 API）
 
@@ -109,3 +109,4 @@ Vitest 失败即非 0；脚本失败 exit 1。
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle：lie-exitcode 诚实洞与 FAR 边界 |

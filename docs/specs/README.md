@@ -68,3 +68,4 @@ Homer 是把 coding agents 在长程任务里用契约与门禁连接起来的�
 | v1.0 | 2026-08-05 | 初稿，来自 grilling + 知识库 |
 | v1.1 | 2026-08-05 | Oracle 修复 P0：freeze supersede、version 改写、glob a–l、gate 状态机、budget |
 | v1.2 | 2026-08-05 | 新增 `stress/` 压测规格（除 nightly dogfood） |
+| v1.3 | 2026-08-05 | Stress Suite S Oracle v1.1 + claim 互斥 v1.2 |

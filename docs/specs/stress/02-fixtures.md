@@ -1,4 +1,4 @@
-# Stress Fixtures — Spec v1.0
+# Stress Fixtures — Spec v1.1
 
 ---
 
@@ -71,14 +71,17 @@ L1 示例约束：
 
 > gate 时每个 L1.acceptance.id 都必须在该 claim 的 evidence 中出现。
 
-因此 **双 claim 拆分 acceptance 时** 有两种合规设计（规格锁定 **方案 A**）：
+因此双 claim 与「gate 校验 **current 全量** acceptance」（见 `04-packet-evidence.md`）易纠缠。
 
-**方案 A（锁定）：** 每个 claim 的 L1.acceptance 在 freeze 时即为**该波次全量**；每个 return 必须包含**全部** acceptance id 的 commands（哪怕另一半工作由另一 claim 完成，本 claim 可记录「skipped/proxy」exit 0 仅用于协议测试——或更干净：**每个 claim 使用仅含自身 acceptance 的独立 freeze**）。
+**本规格唯一锁定（方案 A'）：** `green-wave-2claim` / `run-wave` 使用 **同一 L1**，且
+`L1.acceptance` **仅一项** `{ "id": "acc-all", "command": "echo ok" }`（或等价）；
+每个 claim 的 `return.evidence.commands` **都必须**含恰好一次 `acc-all` 且满足 `expect.exit_code`（默认 0）。
+路径分离仍测 lease（`src/**` vs `tests/**`）。
 
-**方案 A'（推荐实现，降低耦合）：** `green-wave-2claim` 使用 **两次逻辑任务共用一个 L1**，但 L1.acceptance 只有一项通用 `acc-all`，两 claim 的 return 都带 `acc-all` exit 0。  
-路径分离仍测 lease。
+**禁止**在 green-wave 默认 fixture 中使用「每 claim 只报自身一半 acceptance id」——那会与 04 全量规则冲突并导致 FRR>0。
 
-本规格 **锁定 A'** 作为 green-wave 默认，避免双 claim 与全量 acceptance 语义纠缠。单 claim evil 仍用多 acceptance 测齐。
+单 claim evil fixture 仍可用多项 acceptance 测 `ACCEPTANCE_MISSING` / dup。
+方案「全量多 id + 每 return 填齐全部 id」仅作可选扩展，**非** green-wave 默认。
 
 ## 4. 每个 fixture 附带 `manifest.json`
 
@@ -133,3 +136,4 @@ Fixture 落地后，07 §2.4 五名 evil **必须**有对应目录。
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿；green-wave acceptance 锁定 A' |
+| v1.1 | Oracle：删除方案 A 双锁定表述；仅 A' |

@@ -1,4 +1,4 @@
-# Process CLI Harness — Spec v1.0
+# Process CLI Harness — Spec v1.1
 
 ---
 
@@ -50,7 +50,7 @@ export async function spawnHomer(args: string[], opts: {
 | 场景 | 参数 | 期望 exit | 期望 code（json） |
 |------|------|-----------|-------------------|
 | version | `version` | 0 | — |
-| status unfrozen | fixture evil-unfrozen | 0 或展示 UNFROZEN | status 可读 |
+| status unfrozen | fixture evil-unfrozen | **0** | 输出含 UNFROZEN 或 current 为空；进程正常结束 |
 | claim unfrozen | claim | 4 | UNFROZEN |
 | claim overlap | evil-overlap + 第二 claim | 4 | CLAIM_CONFLICT |
 | gate missing evidence | evil-fake-tests | 1 | EVIDENCE_* / ACCEPTANCE_* |
@@ -105,3 +105,4 @@ exit 0 仅当全过。供本地与 CI `npm run stress:wave`。
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle：status unfrozen 锁定 exit 0 |

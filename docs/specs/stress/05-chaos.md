@@ -1,4 +1,4 @@
-# Chaos Board / FS — Spec v1.0
+# Chaos Board / FS — Spec v1.1
 
 ---
 
@@ -31,7 +31,8 @@
 1. freeze 后删除 `contracts/current.json`  
 2. `claim`  
 
-期望：exit 4，`UNFROZEN` 或 `NOT_INITIALIZED` 类（与实现一致即可，但 **稳定且写入 05 错误码表**；若需新码 `CURRENT_MISSING`，更新 05 与 errors.ts）。
+期望：exit **4**，JSON `code` **`UNFROZEN`**（与 `createClaim` 在 missing `contracts/current.json` 时一致）。
+**不**新增 `CURRENT_MISSING`，除非同步修订 `05-cli` 错误码表与实现 enum。
 
 ### S-CHAOS-3：claim 文件消失于 gate 前
 
@@ -46,9 +47,11 @@
 在 `atomicWrite` 路径上：
 
 - 写 temp 后、rename 前无法轻易注入；  
-- 规范要求：若存在 `*.tmp` 残留，status/validate **忽略** tmp；正式文件要么旧要么新完整 JSON。
+- 规范要求：claim 枚举 **仅**处理 `claims/*.json` 且非隐藏临时名；
+  忽略 `.homer-tmp-*`、`*.tmp`、无扩展名垃圾；正式 claim 文件在 rename 语义下要么旧完整 JSON 要么新完整 JSON。
 
-测试：手动写半成品 `claims/foo.json.tmp` 含垃圾，执行 status → 不崩溃，active 列表不含 foo。
+测试：写入 `claims/foo.json.tmp` 与/或 `claims/.homer-tmp-junk` 含垃圾 → `status` 不崩溃；
+active 列表不含 `foo`；`validate` 可不报 tmp（因非 `*.json`）。
 
 ### S-CHAOS-5：evidence 目录缺失
 
@@ -79,3 +82,4 @@ silent_corruption = 0；见 01-metrics。
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle：UNFROZEN only；tmp 命名对齐实现 |

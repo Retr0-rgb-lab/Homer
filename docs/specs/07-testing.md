@@ -59,7 +59,7 @@ v1 发版必须满足测试门槛 **C**：控制面确定性测试 + 宿主集�
 |---------|------|
 | `evil-forbidden` | 触碰 forbidden  
 | `evil-overlap-claim` | 第二 claim 抢路径  
-| `evil-unfrozen-write` | 未 freeze 尝试 gate  
+| vil-unfrozen | 未 freeze：claim 拒 UNFROZEN；无 current 时 gate 亦拒（含种植 claim 场景）  
 | `evil-stale-version` | 旧 contract_version 提交  
 | `evil-fake-tests` | evidence 空或 id 不齐  
 
@@ -117,4 +117,5 @@ DoD：Gate C + Suite S 均见 `stress/09-acceptance-ci.md`。
 |-----|------|
 | v1.0 | 初稿 |
 | v1.1 | Oracle：a–l、supersede、gate completed |
-| v1.2 | 链接 Stress Suite S；分层表补充 | 
+| v1.2 | 链接 Stress Suite S；分层表补充 |
+| v1.2.1 | Suite S Oracle：fixture 名 `evil-unfrozen` 与 stress/02 对齐 | 

@@ -1,4 +1,4 @@
-# Scale Stress — Spec v1.0
+# Scale Stress — Spec v1.1
 
 ---
 
@@ -24,13 +24,16 @@
 
 ### S-SCALE-3：claim/release 抖动
 
-循环 K=20：
+循环 K=20（确定性）：
 
 ```text
-claim P → release → claim P
+for i in 1..K:
+  claim P with unique id claim-jitter-i
+  release claim-jitter-i
 ```
 
-最终 active 0 或 1（最后一次未 release 则 1）；无残留 completed 误占 lease。
+**Oracle：** 循环结束后 `listActive` 长度 **== 0**；路径 P 上无 `active∧current`。  
+`completed|released|failed` **不**占用 lease（与 03 一致）。
 
 ### S-SCALE-4：大 files_touched
 
@@ -63,3 +66,4 @@ claim P → release → claim P
 | Ver | Note |
 |-----|------|
 | v1.0 | 初稿 |
+| v1.1 | Oracle：S-SCALE-3 确定性结束 active==0 |
