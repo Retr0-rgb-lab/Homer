@@ -1,14 +1,16 @@
 # Homer
-![alt text](image.png)
 
-**Homer：把 coding agents 在长程任务里用契约与门禁连接起来的控制面。**
+**English** | [简体中文](./README.zh-CN.md)
 
+![Homer](image.png)
 
-本项目旨在解决：长程任务中主 agent 拆派多个 sub agent 时，缺少可冻结契约与路径门禁，导致互相改接口、抢写同一路径、验收只靠聊天无法机检。
+**Homer is a control plane that connects coding agents on long-horizon work through contracts and gates.**
 
-可选层 **Homer-meta** 实现派发策略的自我进化。
+It targets this problem: when a lead agent fans out sub-agents on a long task without frozen contracts and path gates, they renegotiate interfaces with each other, race on the same paths, and treat “done” as chat greenlights that cannot be machine-checked.
 
-> 灵感来自古希腊吟游诗人 Homer——把长程叙事接续成篇；内核是 **Jointer**，保证 sub agents 任务执行的责任分离与质量监控。
+The optional **Homer-meta** layer adds self-evolving dispatch strategy.
+
+> Named after the ancient poet Homer—stitching long narratives into one continuous work. The core idea is **Jointer**: separation of responsibility and quality control for sub-agent execution.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
@@ -57,11 +59,11 @@ Other commands: `release` · `validate` · `version`. Global flags: `--root <pat
 
 ## Host capability matrix
 
-| 宿主 | 档位 | 说明 |
-|------|------|------|
-| Grok Build CLI | **full** | 协议 + skills + 并行编排指导 |
-| Kimi Code | **skills-only** | 协议 + skills；不承诺并行 e2e |
-| 其它 | roadmap | 未测不得标 full |
+| Host | Tier | Notes |
+|------|------|--------|
+| Grok Build CLI | **full** | Protocol + skills + parallel orchestration guidance |
+| Kimi Code | **skills-only** | Protocol + skills; no promised parallel e2e |
+| Others | roadmap | Must not claim **full** until tested |
 
 Full matrix and skill paths: **[SUPPORT.md](./SUPPORT.md)**.
 
@@ -76,31 +78,31 @@ Gate C (evil fixtures, freeze supersede, init grok/kimi paths) lives under `test
 
 ## Docs
 
-| 路径 | 内容 |
-|------|------|
-| [SUPPORT.md](./SUPPORT.md) | 宿主能力矩阵 |
-| [docs/specs/](./docs/specs/) | v1 分模块实现规格 + JSON Schema |
-| [docs/plans/](./docs/plans/) | 实现计划（W0–W5） |
-| [docs/dogfood/](./docs/dogfood/) | 手工长程 dogfood 剧本 |
-| [docs/知识库/](./docs/知识库/) | 产品共识与调研 |
+| Path | Contents |
+|------|----------|
+| [SUPPORT.md](./SUPPORT.md) | Host capability matrix |
+| [docs/specs/](./docs/specs/) | v1 module specs + JSON Schema |
+| [docs/plans/](./docs/plans/) | Implementation plans (W0–W5) |
+| [docs/dogfood/](./docs/dogfood/) | Manual long-horizon dogfood scripts |
+| [docs/知识库/](./docs/知识库/) | Product consensus and research notes |
 
 ## CLI surface
 
 `init` · `freeze` · `status` · `claim` · `release` · `validate` · `gate` · `version`
 
-### Optional companion: `homer-meta`（派发自我进化）
+### Optional companion: `homer-meta` (self-evolving dispatch)
 
-Homer 本身是 **one-shot 控制面**：gate 后 evidence 归档，不自动改进下一波怎么派活。  
-**Homer-meta** 在独立黑板 `.homer-meta/` 上跑外环，让主 agent **越用越会拆任务**：
+Homer itself is a **one-shot control plane**: after gate, evidence is archived and nothing automatically improves *how* the next wave is dispatched.  
+**Homer-meta** runs an outer loop on a separate board (`.homer-meta/`) so the lead agent **gets better at decomposing work over time**:
 
-| 环节 | 做什么 |
-|------|--------|
-| `prepare` | 汇总 stats + active playbooks → 生成 planner **brief**（D1 分解 / D2 路径切分 / D5 失败恢复提示） |
-| `wave open` → outcomes → `wave close` | 绑定 brief，记录 claim 成败与 lease 冲突，产出 wave report（M1–M3）与 **proposals** |
-| `promote` / `reject` | **仅人**把 proposal 升为 playbook（C2：永不 auto-promote） |
-| 下一波 `prepare` | brief 注入已 promote 的 playbook → 少重复踩坑 |
+| Step | What it does |
+|------|----------------|
+| `prepare` | Fold stats + active playbooks into a planner **brief** (D1 decomposition / D2 path splits / D5 recovery hints) |
+| `wave open` → outcomes → `wave close` | Bind the brief, record claim success/failure and lease conflicts, emit a wave report (M1–M3) and **proposals** |
+| `promote` / `reject` | **Humans only** lift a proposal into a playbook (C2: never auto-promote) |
+| Next `prepare` | Inject promoted playbooks into the brief → fewer repeated mistakes |
 
-它只 **读** `.homer/`，**不改写** contracts / freeze / lease / gate。不用 meta 时 Homer 单独可用。
+It only **reads** `.homer/` and **never rewrites** contracts / freeze / lease / gate. Homer remains fully usable without meta.
 
 ```bash
 npx homer-meta init
@@ -113,7 +115,7 @@ npx homer-meta promote --proposal <id>          # human only
 npx homer-meta prepare                          # playbooks_applied in new brief
 ```
 
-规格：[`docs/specs/meta/`](./docs/specs/meta/) · 手工剧本：[`docs/dogfood/meta.md`](./docs/dogfood/meta.md)
+Specs: [`docs/specs/meta/`](./docs/specs/meta/) · Manual script: [`docs/dogfood/meta.md`](./docs/dogfood/meta.md)
 
 ## License
 
