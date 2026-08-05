@@ -22,3 +22,7 @@ Prove prepare → open → outcome → close → promote → prepare2 improves b
 - wave-report has m1/m2/m3
 - second brief lists promoted playbook
 - `homer` still works if `.homer-meta` deleted
+
+## Run notes
+
+After a real host dogfood wave, record outcomes in [meta-run-notes.md](./meta-run-notes.md) (successes, blockers, whether skill text needs tweaks). Do not auto-promote playbooks.
