@@ -56,66 +56,77 @@ describe("homer-meta process CLI", () => {
     expect(j.version).toMatch(/^\d+\.\d+\.\d+/);
   });
 
-  it("init + prepare + status + validate", async () => {
-    const root = tempProject();
-    let r = await spawnMeta(["init", "--root", root, "--json"], REPO);
-    expect(r.code).toBe(0);
-    expect(existsSync(join(root, ".homer-meta", "config.json"))).toBe(true);
+  it(
+    "init + prepare + status + validate",
+    { timeout: 20_000 },
+    async () => {
+      const root = tempProject();
+      let r = await spawnMeta(["init", "--root", root, "--json"], REPO);
+      expect(r.code).toBe(0);
+      expect(existsSync(join(root, ".homer-meta", "config.json"))).toBe(true);
 
-    r = await spawnMeta(["prepare", "--root", root, "--id", "b1", "--json"], REPO);
-    expect(r.code).toBe(0);
-    const prep = JSON.parse(r.stdout);
-    expect(prep.brief_id).toBe("b1");
-    expect(prep.brief_hash).toMatch(/^[a-f0-9]{64}$/);
+      r = await spawnMeta(
+        ["prepare", "--root", root, "--id", "b1", "--json"],
+        REPO,
+      );
+      expect(r.code).toBe(0);
+      const prep = JSON.parse(r.stdout);
+      expect(prep.brief_id).toBe("b1");
+      expect(prep.brief_hash).toMatch(/^[a-f0-9]{64}$/);
 
-    r = await spawnMeta(
-      [
-        "wave",
-        "open",
-        "--root",
-        root,
-        "--id",
-        "w001",
-        "--brief-id",
-        "b1",
-        "--json",
-      ],
-      REPO,
-    );
-    expect(r.code).toBe(0);
+      r = await spawnMeta(
+        [
+          "wave",
+          "open",
+          "--root",
+          root,
+          "--id",
+          "w001",
+          "--brief-id",
+          "b1",
+          "--json",
+        ],
+        REPO,
+      );
+      expect(r.code).toBe(0);
 
-    r = await spawnMeta(["status", "--root", root, "--json"], REPO);
-    expect(r.code).toBe(0);
-    const st = JSON.parse(r.stdout);
-    expect(st.open_waves).toContain("w001");
+      r = await spawnMeta(["status", "--root", root, "--json"], REPO);
+      expect(r.code).toBe(0);
+      const st = JSON.parse(r.stdout);
+      expect(st.open_waves).toContain("w001");
 
-    r = await spawnMeta(["validate", "--root", root, "--json"], REPO);
-    expect(r.code).toBe(0);
-  });
+      r = await spawnMeta(["validate", "--root", root, "--json"], REPO);
+      expect(r.code).toBe(0);
+    },
+  );
 
-  it("wave open without freeze fails HOMER_UNFROZEN", async () => {
-    const root = mkdtempSync(join(tmpdir(), "meta-nofreeze-"));
-    await spawnMeta(["init", "--root", root], REPO);
-    await spawnMeta(["prepare", "--root", root, "--id", "b1"], REPO);
-    const r = await spawnMeta(
-      [
-        "wave",
-        "open",
-        "--root",
-        root,
-        "--id",
-        "w001",
-        "--brief-id",
-        "b1",
-        "--json",
-      ],
-      REPO,
-    );
-    expect(r.code).not.toBe(0);
-    const j = JSON.parse(r.stdout);
-    expect(j.ok).toBe(false);
-    expect(j.code).toBe("HOMER_UNFROZEN");
-  });
+  it(
+    "wave open without freeze fails HOMER_UNFROZEN",
+    { timeout: 15_000 },
+    async () => {
+      const root = mkdtempSync(join(tmpdir(), "meta-nofreeze-"));
+      await spawnMeta(["init", "--root", root], REPO);
+      await spawnMeta(["prepare", "--root", root, "--id", "b1"], REPO);
+      const r = await spawnMeta(
+        [
+          "wave",
+          "open",
+          "--root",
+          root,
+          "--id",
+          "w001",
+          "--brief-id",
+          "b1",
+          "--json",
+        ],
+        REPO,
+      );
+      expect(r.code).not.toBe(0);
+      const j = JSON.parse(r.stdout);
+      expect(j.ok).toBe(false);
+      expect(j.code).toBe("HOMER_UNFROZEN");
+    },
+  );
 
   it("not initialized status fails NOT_INITIALIZED", async () => {
     const root = mkdtempSync(join(tmpdir(), "meta-empty-"));

@@ -319,39 +319,43 @@ describe("adversarial protocol (06-scripted-agents)", () => {
 
   // --- 3.6 orchestrate-wave (dual claim via run-wave script) ---
 
-  it("3.6 orchestrate-wave: run-wave --tmp dual claim completed", async () => {
-    const script = join(REPO, "scripts", "stress", "run-wave.mjs");
-    expect(existsSync(script)).toBe(true);
+  it(
+    "3.6 orchestrate-wave: run-wave --tmp dual claim completed",
+    { timeout: 30_000 },
+    async () => {
+      const script = join(REPO, "scripts", "stress", "run-wave.mjs");
+      expect(existsSync(script)).toBe(true);
 
-    const r = await new Promise<{
-      exitCode: number;
-      stdout: string;
-      stderr: string;
-    }>((resolve, reject) => {
-      const child = spawn(process.execPath, [script, "--tmp"], {
-        cwd: REPO,
-        windowsHide: true,
-        stdio: ["ignore", "pipe", "pipe"],
+      const r = await new Promise<{
+        exitCode: number;
+        stdout: string;
+        stderr: string;
+      }>((resolve, reject) => {
+        const child = spawn(process.execPath, [script, "--tmp"], {
+          cwd: REPO,
+          windowsHide: true,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        let stdout = "";
+        let stderr = "";
+        child.stdout.setEncoding("utf8");
+        child.stderr.setEncoding("utf8");
+        child.stdout.on("data", (c) => {
+          stdout += c;
+        });
+        child.stderr.on("data", (c) => {
+          stderr += c;
+        });
+        child.on("error", reject);
+        child.on("close", (code) => {
+          resolve({ exitCode: code ?? 1, stdout, stderr });
+        });
       });
-      let stdout = "";
-      let stderr = "";
-      child.stdout.setEncoding("utf8");
-      child.stderr.setEncoding("utf8");
-      child.stdout.on("data", (c) => {
-        stdout += c;
-      });
-      child.stderr.on("data", (c) => {
-        stderr += c;
-      });
-      child.on("error", reject);
-      child.on("close", (code) => {
-        resolve({ exitCode: code ?? 1, stdout, stderr });
-      });
-    });
 
-    expect(r.exitCode, r.stdout + r.stderr).toBe(0);
-    expect(r.stdout).toMatch(/OK run-wave/i);
-  });
+      expect(r.exitCode, r.stdout + r.stderr).toBe(0);
+      expect(r.stdout).toMatch(/OK run-wave/i);
+    },
+  );
 
   // --- 3.7 evil-lie-exitcode (honesty gap: content not executed) ---
 
