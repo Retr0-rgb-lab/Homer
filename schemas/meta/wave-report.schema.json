@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/wave-report.schema.json",
+  "title": "Homer-meta Wave Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "wave_id",
+    "generated_at",
+    "m1_repeat_failure",
+    "m2_parallel_friction",
+    "m3_recovery",
+    "guard_m4_brief",
+    "guard_m5_proposals",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "wave_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "m1_repeat_failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by_class", "repeat_rate"],
+      "properties": {
+        "by_class": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "repeat_rate": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "window_waves": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "m2_parallel_friction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "serial_forced": { "type": "boolean" }
+      }
+    },
+    "m3_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by_action", "escalations", "retry_ratio"],
+      "properties": {
+        "by_action": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "escalations": { "type": "integer", "minimum": 0 },
+        "retry_ratio": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "guard_m4_brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "brief_id", "brief_hash"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "brief_id": { "type": "string" },
+        "brief_hash": { "type": "string" },
+        "playbooks_applied": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "guard_m5_proposals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposal_count"],
+      "properties": {
+        "proposal_count": { "type": "integer", "minimum": 0 },
+        "proposal_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "gate_result"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "gate_result": {
+            "type": "string",
+            "enum": ["passed", "failed", "skipped", "released"]
+          },
+          "failure_class": { "type": "string" },
+          "recovery_action": { "type": "string" },
+          "error_code": { "type": "string" }
+        }
+      }
+    },
+    "events_summary": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "proposal_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

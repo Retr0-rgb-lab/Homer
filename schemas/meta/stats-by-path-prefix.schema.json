@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/stats-by-path-prefix.schema.json",
+  "title": "Homer-meta Stats By Path Prefix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "prefixes"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "prefixes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path_failures", "lease_conflicts_noted", "claims"],
+        "properties": {
+          "path_failures": { "type": "integer", "minimum": 0 },
+          "lease_conflicts_noted": { "type": "integer", "minimum": 0 },
+          "claims": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "v001",
+  "title": "Green wave 2-claim",
+  "interfaces": [],
+  "acceptance": [
+    {
+      "id": "acc-all",
+      "command": "echo ok",
+      "expect": {
+        "exit_code": 0
+      }
+    }
+  ],
+  "allowed_paths": [
+    "src/**",
+    "tests/**"
+  ],
+  "forbidden_paths": [
+    ".homer/contracts/**"
+  ],
+  "single_owner_paths": []
+}

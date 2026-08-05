@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/schemas/contract-meta.schema.json",
+  "title": "Homer Contract Meta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "version",
+    "frozen_at",
+    "approved_by",
+    "tool_version"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "frozen_at": { "type": "string", "minLength": 1 },
+    "approved_by": { "type": "string", "minLength": 1 },
+    "tool_version": { "type": "string", "minLength": 1 }
+  }
+}

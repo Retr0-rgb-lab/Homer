@@ -1,0 +1,9 @@
+{
+  "id": "evil-fake-tests",
+  "description": "Active claim with empty evidence.commands (ACCEPTANCE_MISSING)",
+  "expect": {
+    "gate_claim": "fake",
+    "exit_code": 1,
+    "error_code": "ACCEPTANCE_MISSING"
+  }
+}

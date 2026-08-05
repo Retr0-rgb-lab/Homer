@@ -1,0 +1,84 @@
+{
+  "name": "@retr0-rgb-lab/homer",
+  "version": "0.1.0",
+  "description": "Control plane connecting coding agents with contracts and gates",
+  "type": "module",
+  "bin": {
+    "homer": "bin/homer.js",
+    "homer-meta": "bin/homer-meta.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "schemas",
+    "templates",
+    "LICENSE",
+    "README.md",
+    "SUPPORT.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:gate-c": "vitest run tests/integration/gate-c.test.ts tests/domain tests/lease.test.ts tests/l0.test.ts tests/schema.test.ts tests/init.test.ts",
+    "test:stress": "vitest run tests/stress tests/skill",
+    "stress:cli": "node scripts/stress/cli-harness.mjs",
+    "stress:wave": "node scripts/stress/run-wave.mjs",
+    "stress:race": "node scripts/stress/concurrent-claim.mjs",
+    "stress:agents": "vitest run tests/skill/adversarial-protocol.test.ts",
+    "test:meta-stress": "vitest run tests/meta-stress",
+    "meta-stress:wave": "node scripts/meta-stress/run-meta-wave.mjs",
+    "meta-stress:race": "node scripts/meta-stress/concurrent-record.mjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build && npm test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "homer",
+    "cli",
+    "agents",
+    "coding-agents",
+    "contracts",
+    "gates",
+    "orchestration",
+    "multi-agent"
+  ],
+  "author": "Retr0-rgb-lab",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retr0-rgb-lab/Homer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Retr0-rgb-lab/Homer/issues"
+  },
+  "homepage": "https://github.com/Retr0-rgb-lab/Homer#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/picomatch": "^4.0.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.0",
+    "commander": "^12.1.0",
+    "picomatch": "^4.0.2"
+  }
+}

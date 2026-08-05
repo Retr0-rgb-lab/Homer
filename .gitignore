@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.superpowers/
+*.log
+.DS_Store
+
+# Local board / host init (never publish or commit dogfood state)
+.homer/
+.homer-meta/
+.agents/
+.kimi/
+.claude/
+.cursor/

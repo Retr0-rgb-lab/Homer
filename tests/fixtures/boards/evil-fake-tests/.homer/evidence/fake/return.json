@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "claim_id": "fake",
+  "contract_version": "v001",
+  "files_touched": [
+    "src/foo.ts"
+  ],
+  "evidence": {
+    "commands": []
+  },
+  "decisions": [],
+  "open_questions": []
+}

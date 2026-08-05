@@ -1,0 +1,10 @@
+{
+  "id": "evil-unfrozen",
+  "description": "Has .homer and draft but no contracts/current.json (UNFROZEN)",
+  "expect": {
+    "claim_exit_code": 4,
+    "claim_error_code": "UNFROZEN",
+    "status_exit_code": 0,
+    "note": "status should exit 0 and report UNFROZEN"
+  }
+}

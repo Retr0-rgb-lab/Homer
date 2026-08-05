@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/stats-by-error-code.schema.json",
+  "title": "Homer-meta Stats By Error Code",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "counts"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    }
+  }
+}

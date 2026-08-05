@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/schemas/return.schema.json",
+  "title": "Homer Return / Evidence Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "contract_version",
+    "files_touched",
+    "evidence",
+    "decisions",
+    "open_questions"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "claim_id": { "type": "string", "minLength": 1 },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "files_touched": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "patch_ref": { "type": "string" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commands"],
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "command", "exit_code", "logged_at"],
+            "properties": {
+              "id": { "type": "string" },
+              "command": { "type": "string" },
+              "exit_code": { "type": "integer" },
+              "logged_at": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

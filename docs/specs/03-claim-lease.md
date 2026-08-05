@@ -1,7 +1,8 @@
-# Module 03 — Claim & Path Lease — Spec v1.1
+# Module 03 — Claim & Path Lease — Spec v1.2
 
 > 日期: 2026-08-05  
 > 关联: schemas/claim.schema.json  
+> Suite S: 同 root 多进程 claim 互斥纳入 v1 must  
 
 ---
 
@@ -119,7 +120,8 @@ v1 **只有 active 占用 lease**；`completed|failed|released` 不占用。
 5. 子集 / forbidden 相交检查（§2.3）。  
 6. 与所有 active∧current claims 跑 §2.1 冲突。  
 7. single_owner（§2.2）。  
-8. write-temp + rename：`status=active`，`contract_version=current.version`。  
+8. **互斥（v1 must，Suite S / 并发安全）：** 在同 `root` 上，对「读取 active∧current → 冲突/budget/single_owner 检查 → 落盘 claim」整段持有互斥（目录锁 `.homer/claims/.lock`、或等价 CAS/O_EXCL 预留；库名不绑定）。不得仅依赖「单进程内顺序调用」假设。  
+9. write-temp + rename：`status=active`，`contract_version=current.version`；释放互斥。  
 
 ### 3.2 `homer release`
 
@@ -148,9 +150,10 @@ homer release <claim-id> [--status released|failed]
 
 ## 5. 不在范围
 
-- 分布式锁服务  
-- 跨进程文件锁（v1 单用户本地 CLI；并发两终端 race 为已知限制，可用文件锁增强为 P1）  
+- 分布式锁服务 / 跨机器 lease  
 - v1 精细 OTHER×OTHER 扩展名并行（保守冲突）  
+
+> **变更（v1.2 / Suite S）：** 同 root 多进程 `claim` 的互斥由 §3.1 步骤 8 **纳入 v1 must**；不再将「双终端 race 双 active」列为可接受已知限制。
 
 ## 6. 版本变更
 
@@ -158,3 +161,4 @@ homer release <claim-id> [--status released|failed]
 |-----|------|
 | v1.0 | 初稿 |
 | v1.1 | Oracle：冲突算法 a–l、covers、budget、完成态、supersede 兼容 |
+| v1.2 | Suite S Oracle：claim 创建路径互斥为 v1 must |

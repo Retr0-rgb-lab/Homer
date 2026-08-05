@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Retr0-rgb-lab/Homer/docs/specs/meta/schemas/brief.schema.json",
+  "title": "Homer-meta Planner Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "brief_id",
+    "created_at",
+    "brief_hash",
+    "d1_decomposition_hints",
+    "d2_path_split_hints",
+    "d5_recovery_hints",
+    "playbooks_applied",
+    "stats_snapshot",
+    "recent_waves"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "brief_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "brief_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "wave_hint": { "type": "string" },
+    "d1_decomposition_hints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "d2_path_split_hints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "d5_recovery_hints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "playbooks_applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "score": { "type": "number" }
+        }
+      }
+    },
+    "stats_snapshot": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "recent_waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "raw_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

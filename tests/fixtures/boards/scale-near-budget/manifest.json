@@ -1,0 +1,15 @@
+{
+  "id": "scale-near-budget",
+  "description": "L1.budget.max_claims=3 with 2 active; third ok, fourth BUDGET_EXCEEDED",
+  "expect": {
+    "max_claims": 3,
+    "active": 2,
+    "third_paths": [
+      "src/c/**"
+    ],
+    "fourth_paths": [
+      "src/d/**"
+    ],
+    "fourth_error_code": "BUDGET_EXCEEDED"
+  }
+}
