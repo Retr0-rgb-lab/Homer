@@ -61,8 +61,11 @@
 
 ## Progress
 
-- [ ] SA claim mutex  
-- [ ] SB fixtures + process CLI  
-- [ ] SC chaos + scale  
-- [ ] SD skill + adversarial  
-- [ ] SE race + scripts + SUPPORT  
+- [x] SA claim mutex (`withClaimsLock`)  
+- [x] SB fixtures + process CLI  
+- [x] SC chaos + scale  
+- [x] SD skill + adversarial  
+- [x] SE race + scripts + SUPPORT  
+
+**Baseline for feature comparison:** `feat/v1-cli` after Suite S green (~179 tests; S-RACE-1 N=8 uniqueness).  
+ 
