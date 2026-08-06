@@ -59,6 +59,9 @@ export interface ReturnPacket {
       command: string;
       exit_code: number;
       logged_at: string;
+      stdout?: string;
+      stderr?: string;
+      duration_ms?: number;
     }>;
   };
   decisions: string[];

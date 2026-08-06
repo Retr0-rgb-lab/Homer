@@ -16,6 +16,7 @@ export type ErrorCode =
   | "ACCEPTANCE_DUP"
   | "OPEN_QUESTIONS"
   | "SCHEMA_INVALID"
+  | "VERSION_MISMATCH"
   | "NOT_INITIALIZED";
 
 const EXIT: Record<ErrorCode, number> = {
@@ -36,6 +37,7 @@ const EXIT: Record<ErrorCode, number> = {
   ACCEPTANCE_DUP: 1,
   OPEN_QUESTIONS: 1,
   SCHEMA_INVALID: 1,
+  VERSION_MISMATCH: 1,
   NOT_INITIALIZED: 3,
 };
 

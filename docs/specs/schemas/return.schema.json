@@ -40,7 +40,10 @@
               "id": { "type": "string" },
               "command": { "type": "string" },
               "exit_code": { "type": "integer" },
-              "logged_at": { "type": "string" }
+              "logged_at": { "type": "string" },
+              "stdout": { "type": "string" },
+              "stderr": { "type": "string" },
+              "duration_ms": { "type": "number" }
             }
           }
         }

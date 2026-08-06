@@ -115,6 +115,56 @@ describe("validateReturn", () => {
   it("accepts a valid return packet", () => {
     expect(validateReturn(validReturn).claim_id).toBe("claim-1");
   });
+
+  it("accepts optional stdout/stderr/duration_ms on commands", () => {
+    const withLogs = {
+      ...validReturn,
+      evidence: {
+        commands: [
+          {
+            ...validReturn.evidence.commands[0]!,
+            stdout: "ok",
+            stderr: "",
+            duration_ms: 12.5,
+          },
+        ],
+      },
+    };
+    expect(validateReturn(withLogs).evidence.commands[0]!.stdout).toBe("ok");
+  });
+
+  it("rejects extra top-level properties with fix hint", () => {
+    try {
+      validateReturn({ ...validReturn, summary: "nope" });
+      expect.fail("expected throw");
+    } catch (e) {
+      expect(e).toBeInstanceOf(HomerError);
+      expect((e as HomerError).code).toBe("SCHEMA_INVALID");
+      expect((e as HomerError).message).toMatch(/additional|summary|hint/i);
+    }
+  });
+
+  it("rejects string exit_code with integer hint", () => {
+    try {
+      validateReturn({
+        ...validReturn,
+        evidence: {
+          commands: [
+            {
+              id: "tests-green",
+              command: "npm test",
+              exit_code: "0" as unknown as number,
+              logged_at: "2026-08-05T00:00:00.000Z",
+            },
+          ],
+        },
+      });
+      expect.fail("expected throw");
+    } catch (e) {
+      expect(e).toBeInstanceOf(HomerError);
+      expect((e as HomerError).message).toMatch(/exit_code|integer|hint/i);
+    }
+  });
 });
 
 describe("validateCurrent", () => {

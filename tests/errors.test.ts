@@ -14,6 +14,10 @@ describe("HomerError", () => {
     expect(new HomerError("SCHEMA_INVALID", "x").exitCode).toBe(1);
   });
 
+  it("maps VERSION_MISMATCH to 1", () => {
+    expect(new HomerError("VERSION_MISMATCH", "x").exitCode).toBe(1);
+  });
+
   it("maps UNFROZEN to 4", () => {
     expect(new HomerError("UNFROZEN", "x").exitCode).toBe(4);
   });

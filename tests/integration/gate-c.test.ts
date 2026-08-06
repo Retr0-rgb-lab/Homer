@@ -292,7 +292,7 @@ describe("gate C integration (evil fixtures + host paths)", () => {
 
   // --- evil-stale-version ---
 
-  it("evil-stale-version: return.contract_version ≠ current → SCHEMA_INVALID", async () => {
+  it("evil-stale-version: return.contract_version ≠ current → VERSION_MISMATCH", async () => {
     await writeDraft(root);
     await freezeCli(root);
     expect(await claimCli(root, { paths: "src/**", owner: "a", id: "stale" })).toBe(
@@ -313,7 +313,7 @@ describe("gate C integration (evil fixtures + host paths)", () => {
     expect(code).toBe(1);
     expect(JSON.parse(out[0]!)).toMatchObject({
       ok: false,
-      code: "SCHEMA_INVALID",
+      code: "VERSION_MISMATCH",
     });
   });
 

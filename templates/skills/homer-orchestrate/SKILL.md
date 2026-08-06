@@ -50,6 +50,8 @@ Always obey the same freeze → claim → evidence → gate protocol regardless 
    main-agent + human → **new freeze** (and supersede of old active claims).
 5. **Evidence + gate** — After each implementer finishes, require
    `evidence/<claim-id>/return.json`, then run `homer gate --claim <id>`.
+   Prefer implementers (or you) run `homer evidence init --claim <id>` before
+   filling results, and `homer validate --evidence <id>` before gate.
    Do not mark a wave done on green chat alone.
 6. **Star topology only** — Main talks to each implementer; implementers talk
    only to the board + their allowed code paths, not to peers.
@@ -152,15 +154,19 @@ When an implementer returns:
 
 1. Verify `.homer/evidence/<claim-id>/return.json` exists and is honest
    (`files_touched`, acceptance command results, `open_questions`).
-2. Run:
+   If missing shape: `homer evidence init --claim <id>` then re-fill.
+2. Optional preflight: `homer validate --evidence <claim-id>` (schema + hints).
+3. Run:
 
 ```bash
 homer gate --claim <claim-id>
 ```
 
-3. On failure: fix with a new attempt under the same claim rules, or
+4. On failure: fix with a new attempt under the same claim rules, or
    `homer release`, or escalate contract change via **new freeze**.
-4. Do not use `--allow-open-questions` in production waves unless the human
+   Note: `VERSION_MISMATCH` means return/claim/current versions disagree
+   (not a JSON-schema field typo); `SCHEMA_INVALID` often includes a `hint:`.
+5. Do not use `--allow-open-questions` in production waves unless the human
    explicitly accepts residual questions.
 
 ### 6. Wave complete
@@ -189,7 +195,8 @@ homer gate --claim <claim-id>
 | Status | `homer status` |
 | Lease paths | `homer claim --paths ... --owner ...` |
 | Release lease | `homer release <id>` |
-| Validate artifacts | `homer validate` |
+| Validate artifacts | `homer validate` / `homer validate --evidence <id>` |
+| Scaffold return.json | `homer evidence init --claim <id> [--force]` |
 | Gate claim | `homer gate --claim <id>` |
 
 You own orchestration quality: freeze discipline, lease honesty, no peer chat,

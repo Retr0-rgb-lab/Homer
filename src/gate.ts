@@ -94,17 +94,19 @@ async function gateClaimAsync(opts: {
     );
   }
 
-  if (ret.contract_version !== current.version) {
+  if (
+    ret.contract_version !== current.version ||
+    ret.contract_version !== claim.contract_version ||
+    claim.contract_version !== current.version
+  ) {
     throw new HomerError(
-      "SCHEMA_INVALID",
-      `return.contract_version ${ret.contract_version} !== current ${current.version}`,
-    );
-  }
-
-  if (ret.contract_version !== claim.contract_version) {
-    throw new HomerError(
-      "SCHEMA_INVALID",
-      `return.contract_version ${ret.contract_version} !== claim ${claim.contract_version}`,
+      "VERSION_MISMATCH",
+      `contract_version mismatch: return=${ret.contract_version} claim=${claim.contract_version} current=${current.version}`,
+      {
+        return_version: ret.contract_version,
+        claim_version: claim.contract_version,
+        current_version: current.version,
+      },
     );
   }
 

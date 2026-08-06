@@ -53,11 +53,27 @@
       "id": "acc-1",
       "command": "npm test",
       "exit_code": 0,
-      "logged_at": "ISO-8601"
+      "logged_at": "ISO-8601",
+      "stdout": "optional short log snippet",
+      "stderr": "optional",
+      "duration_ms": 1234
     }
   ]
 }
 ```
+
+| command 字段 | 必填 | 说明 |
+|--------------|------|------|
+| `id` | yes | 须匹配 L1.acceptance.id |
+| `command` | yes | 实际执行的命令字符串 |
+| `exit_code` | yes | **integer**（禁止字符串 `"0"`） |
+| `logged_at` | yes | 建议 ISO-8601 |
+| `stdout` | no | 短摘要；勿塞巨型日志 |
+| `stderr` | no | 同上 |
+| `duration_ms` | no | number |
+
+- 顶层 return 与 `evidence` 对象仍 **`additionalProperties: false`**（禁止随意 `summary` / `status` 等）。  
+- command 项仅允许上表字段；其它键 → `SCHEMA_INVALID`。
 
 规则：
 
@@ -66,6 +82,18 @@
 - `exit_code` 与 `expect.exit_code` 比较；**缺省 expect.exit_code = 0**。  
 - acceptance 列表或 evidence 中 id 重复 → fail（`ACCEPTANCE_DUP`）。  
 - v1 **不**自动代跑测试；只校验已记录结果。  
+- **contract_version** 与 claim / current 不一致 → gate **`VERSION_MISMATCH`**（不是 `SCHEMA_INVALID`）。  
+
+### 2.3 Scaffold（CLI）
+
+```text
+homer evidence init --claim <id> [--force]
+```
+
+- 路径：`.homer/evidence/<id>/return.json`  
+- 从 **current** L1.acceptance + claim 生成合法骨架：每个 acceptance id 一条 command；**默认 `exit_code: 1`**（须实测后改写真实码，禁止当绿用）；`files_touched`/`decisions`/`open_questions` 默认 `[]`。  
+- 文件已存在且无 `--force` → 失败不覆盖。  
+- 详见 `05-cli.md`。
 
 ### 2.2 路径门禁输入
 
@@ -104,9 +132,10 @@
 
 ## 5. 不在范围
 
-- 自动跑测试并填充 evidence  
+- 自动跑测试并填充真实 exit_code（scaffold 只给骨架）  
 - `homer packet` 生成器（v1.1+）  
 - 基于 git status 的强制路径审计  
+- 静默 coerce / 缺省补全 `decisions`/`open_questions`  
 
 ## 6. 版本变更
 
@@ -114,3 +143,4 @@
 |-----|------|
 | v1.0 | 初稿 |
 | v1.1 | Oracle：gate 状态机、acceptance id 规则、files_touched 诚实限制 |
+| v1.2 | command 可选 stdout/stderr/duration_ms；VERSION_MISMATCH；`evidence init` scaffold |

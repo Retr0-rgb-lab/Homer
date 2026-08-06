@@ -43,12 +43,12 @@
 | `open_questions` | `OPEN_QUESTIONS` |
 | `lease` | `CLAIM_CONFLICT` / `SINGLE_OWNER_CONFLICT`（**claim 时**冲突：无 claim 文件 → 用 §1.5 `record-event`，不写 outcome） |
 | `budget` | `BUDGET_EXCEEDED`（同上，多为 claim 时） |
-| `schema` | `SCHEMA_INVALID` / `EVIDENCE_MISSING` |
+| `schema` | `SCHEMA_INVALID` / `EVIDENCE_MISSING` / `VERSION_MISMATCH` |
 | `released` | 主动 `homer release`（默认 status=released） |
 | `other` | 未知 / `CLAIM_NOT_ACTIVE` 等 |
 
 **Homer 错误码事实（只读对齐 `src/errors.ts`）：**  
-`PATH_NOT_ALLOWED` · `FORBIDDEN_TOUCHED` · `ACCEPTANCE_MISSING` · `ACCEPTANCE_FAILED` · `ACCEPTANCE_DUP` · `OPEN_QUESTIONS` · `EVIDENCE_MISSING` · `SCHEMA_INVALID` · `CLAIM_CONFLICT` · `SINGLE_OWNER_CONFLICT` · `BUDGET_EXCEEDED` · `CLAIM_EXISTS` · `CLAIM_NOT_ACTIVE` · `UNFROZEN`。  
+`PATH_NOT_ALLOWED` · `FORBIDDEN_TOUCHED` · `ACCEPTANCE_MISSING` · `ACCEPTANCE_FAILED` · `ACCEPTANCE_DUP` · `OPEN_QUESTIONS` · `EVIDENCE_MISSING` · `SCHEMA_INVALID` · `VERSION_MISMATCH` · `CLAIM_CONFLICT` · `SINGLE_OWNER_CONFLICT` · `BUDGET_EXCEEDED` · `CLAIM_EXISTS` · `CLAIM_NOT_ACTIVE` · `UNFROZEN`。  
 **禁止**使用不存在的码名 `SINGLE_OWNER`。
 
 ### 1.3 `recovery_action` 枚举（D5）

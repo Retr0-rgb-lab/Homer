@@ -299,7 +299,7 @@ describe("gateClaim", () => {
     );
     await expect(
       gateClaim({ root, claimId: "c1" }),
-    ).rejects.toMatchObject({ code: "SCHEMA_INVALID" });
+    ).rejects.toMatchObject({ code: "VERSION_MISMATCH" });
   });
 
   it("empty files_touched is allowed", async () => {

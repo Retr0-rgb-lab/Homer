@@ -8,6 +8,7 @@ import {
   emitFail,
 } from "./commands/context.js";
 import { cmdFreeze } from "./commands/freeze.js";
+import { cmdEvidenceInit } from "./commands/evidence.js";
 import { cmdGate } from "./commands/gate.js";
 import { cmdInit } from "./commands/init.js";
 import { cmdRelease } from "./commands/release.js";
@@ -139,6 +140,17 @@ export async function runCli(
         action = cmdValidate(globals(), cmdOpts);
       },
     );
+
+  program
+    .command("evidence")
+    .description("evidence helpers (scaffold return.json)")
+    .command("init")
+    .description("write a schema-valid return.json skeleton for a claim")
+    .requiredOption("--claim <id>", "claim id")
+    .option("--force", "overwrite existing return.json", false)
+    .action((cmdOpts: { claim?: string; force?: boolean }) => {
+      action = cmdEvidenceInit(globals(), cmdOpts);
+    });
 
   program
     .command("gate")

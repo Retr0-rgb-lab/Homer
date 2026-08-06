@@ -21,6 +21,7 @@ export function mapErrorCodeToFailureClass(
       return "budget";
     case "SCHEMA_INVALID":
     case "EVIDENCE_MISSING":
+    case "VERSION_MISMATCH":
       return "schema";
     default:
       return "other";

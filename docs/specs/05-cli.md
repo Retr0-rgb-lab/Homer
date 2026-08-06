@@ -102,9 +102,22 @@ homer validate [--contract] [--claim <id>] [--evidence <id>] [--all]
 
 - 默认 `--all`：草稿或 current 契约 + 全部 claims/evidence schema。  
 - 不执行业务测试命令。  
-- 任一失败 → 1。
+- 任一失败 → 1。  
+- return schema 失败时消息应含 Ajv 路径与 **常见 fix hint**（如 exit_code 须为 integer、禁止 additional properties）。
 
-### 2.8 `homer gate`
+### 2.8 `homer evidence init`
+
+```text
+homer evidence init --claim <id> [--force]
+```
+
+- 为 active claim 写入 `.homer/evidence/<id>/return.json` 合法骨架（见 04 §2.3）。  
+- 未 freeze / claim 不存在 / 非 active → 失败（`UNFROZEN` / `CLAIM_NOT_FOUND` / `CLAIM_NOT_ACTIVE`）。  
+- 已存在且无 `--force` → 1（不覆盖）。  
+- 成功 → 0；打印路径。  
+- **不**跑测试；默认 `exit_code: 1` 占位。
+
+### 2.9 `homer gate`
 
 ```text
 homer gate --claim <id> [--allow-open-questions]
@@ -112,6 +125,7 @@ homer gate --claim <id> [--allow-open-questions]
 
 - 见 04 §3。  
 - 拒绝 → 1。  
+- return / claim / current 的 `contract_version` 不一致 → **`VERSION_MISMATCH`**（exit 1）。  
 - 成功 → **必须** `status=completed` + `updated_at`；stdout 打印 OK。
 
 ## 3. 输出格式
@@ -130,11 +144,11 @@ JSON 示例：
 ```
 
 错误码字符串稳定集合（实现维护 enum）：  
-`UNFROZEN`, `L0_INVALID`, `L1_INVALID`, `CLAIM_CONFLICT`, `SINGLE_OWNER_CONFLICT`, `BUDGET_EXCEEDED`, `CLAIM_EXISTS`, `CLAIM_NOT_ACTIVE`, `CLAIM_NOT_FOUND`, `PATH_NOT_ALLOWED`, `FORBIDDEN_TOUCHED`, `EVIDENCE_MISSING`, `ACCEPTANCE_MISSING`, `ACCEPTANCE_FAILED`, `ACCEPTANCE_DUP`, `OPEN_QUESTIONS`, `SCHEMA_INVALID`, `NOT_INITIALIZED`.
+`UNFROZEN`, `L0_INVALID`, `L1_INVALID`, `CLAIM_CONFLICT`, `SINGLE_OWNER_CONFLICT`, `BUDGET_EXCEEDED`, `CLAIM_EXISTS`, `CLAIM_NOT_ACTIVE`, `CLAIM_NOT_FOUND`, `PATH_NOT_ALLOWED`, `FORBIDDEN_TOUCHED`, `EVIDENCE_MISSING`, `ACCEPTANCE_MISSING`, `ACCEPTANCE_FAILED`, `ACCEPTANCE_DUP`, `OPEN_QUESTIONS`, `SCHEMA_INVALID`, `VERSION_MISMATCH`, `NOT_INITIALIZED`.
 
 ## 4. 验收
 
-- [ ] 全部 8 命令存在且 `--help`  
+- [ ] 全部命令（含 `evidence init`）存在且 `--help`  
 - [ ] 退出码符合表  
 - [ ] `--json` 失败时仍有稳定 code 字段  
 - [ ] gate 成功后 claim 为 completed  
@@ -142,10 +156,12 @@ JSON 示例：
 ## 5. 不在范围
 
 - `spawn`, `packet`, `daemon`, `tui`, `claim --complete`  
+- 自动填真实测试结果  
 
 ## 6. 版本变更
 
 | Ver | Note |
 |-----|------|
+| v1.2 | `evidence init`；`VERSION_MISMATCH`；schema fix hints |
 | v1.0 | 初稿 |
 | v1.1 | Oracle：init 退出码、gate 必 completed、错误码扩展 | 

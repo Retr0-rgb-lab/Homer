@@ -262,6 +262,54 @@ describe("cli commands integration", () => {
     });
   });
 
+  it("evidence init scaffolds return.json with exit_code 1 placeholders", async () => {
+    await writeDraft(root);
+    const { io: io0 } = captureIo();
+    expect(await runCli(["freeze"], { cwd: root, io: io0 })).toBe(0);
+    const { io: io1 } = captureIo();
+    expect(
+      await runCli(
+        ["claim", "--paths", "src/**", "--owner", "a", "--id", "e1"],
+        { cwd: root, io: io1 },
+      ),
+    ).toBe(0);
+
+    const { out, io } = captureIo();
+    const code = await runCli(["evidence", "init", "--claim", "e1"], {
+      cwd: root,
+      io,
+    });
+    expect(code).toBe(0);
+    expect(out.join("\n")).toMatch(/OK evidence init/);
+
+    const ret = JSON.parse(
+      await readFile(
+        join(root, ".homer", "evidence", "e1", "return.json"),
+        "utf8",
+      ),
+    ) as ReturnPacket;
+    expect(ret.claim_id).toBe("e1");
+    expect(ret.contract_version).toBe("v001");
+    expect(ret.evidence.commands).toEqual([
+      expect.objectContaining({
+        id: "acc-1",
+        command: "npm test",
+        exit_code: 1,
+      }),
+    ]);
+    expect(ret.decisions).toEqual([]);
+    expect(ret.open_questions).toEqual([]);
+    expect(ret.files_touched).toEqual([]);
+
+    // without --force, second init fails
+    const { io: io2 } = captureIo();
+    const code2 = await runCli(["evidence", "init", "--claim", "e1"], {
+      cwd: root,
+      io: io2,
+    });
+    expect(code2).toBe(1);
+  });
+
   it("claim missing --owner → exit 2 usage", async () => {
     await writeDraft(root);
     const { io: io0 } = captureIo();

@@ -52,6 +52,72 @@ function loadSchema(name: string): object {
 const ajv = new AjvCtor({ allErrors: true, strict: false });
 addFormats(ajv);
 
+/** Ajv error-ish shape used for fix hints (avoid hard dependency on Ajv types). */
+interface AjvErrorLike {
+  instancePath?: string;
+  schemaPath?: string;
+  keyword?: string;
+  message?: string;
+  params?: Record<string, unknown>;
+}
+
+/**
+ * Append short fix hints for common return.json mistakes (agents hand-writing evidence).
+ */
+export function schemaFixHints(errors: unknown): string[] {
+  if (!Array.isArray(errors)) return [];
+  const hints = new Set<string>();
+  for (const raw of errors) {
+    const e = raw as AjvErrorLike;
+    const path = e.instancePath || "(root)";
+    const kw = e.keyword || "";
+    const msg = e.message || "";
+    const missing = e.params?.missingProperty;
+    const additional = e.params?.additionalProperty;
+
+    if (kw === "required" && missing === "decisions") {
+      hints.add(`${path}: add "decisions": [] (required even when empty)`);
+    } else if (kw === "required" && missing === "open_questions") {
+      hints.add(`${path}: add "open_questions": [] (required even when empty)`);
+    } else if (kw === "required" && missing === "logged_at") {
+      hints.add(`${path}: add "logged_at" ISO-8601 string on each command`);
+    } else if (kw === "required" && typeof missing === "string") {
+      hints.add(`${path}: missing required property "${missing}"`);
+    } else if (kw === "additionalProperties" && typeof additional === "string") {
+      hints.add(
+        `${path}: remove extra property "${additional}" (only schema fields allowed; put logs in stdout/stderr or a sibling file)`,
+      );
+    } else if (
+      kw === "type" &&
+      path.includes("exit_code") &&
+      /integer/i.test(msg)
+    ) {
+      hints.add(
+        `${path}: exit_code must be integer (use 0 not "0")`,
+      );
+    } else if (kw === "type" && path.includes("schema_version")) {
+      hints.add(`${path}: schema_version must be integer 1 (not string "1")`);
+    } else if (kw === "pattern" && path.includes("contract_version")) {
+      hints.add(
+        `${path}: contract_version must match ^v[0-9]{3,}$ (e.g. v001, not v1)`,
+      );
+    } else if (kw === "type" && path.endsWith("/evidence") && /object/i.test(msg)) {
+      hints.add(
+        `${path}: evidence must be object { "commands": [...] }, not a bare array`,
+      );
+    } else if (kw === "const" && path.includes("schema_version")) {
+      hints.add(`${path}: schema_version must be const 1`);
+    }
+  }
+  return [...hints];
+}
+
+function formatSchemaMessage(base: string, errors: unknown): string {
+  const hints = schemaFixHints(errors);
+  if (hints.length === 0) return base;
+  return `${base} | hint: ${hints.join("; ")}`;
+}
+
 function makeValidator<T>(
   file: string,
   code: ErrorCode = "SCHEMA_INVALID",
@@ -59,7 +125,12 @@ function makeValidator<T>(
   const validate = ajv.compile(loadSchema(file));
   return (data: unknown): T => {
     if (!validate(data)) {
-      throw new HomerError(code, ajv.errorsText(validate.errors), validate.errors);
+      const base = ajv.errorsText(validate.errors);
+      throw new HomerError(
+        code,
+        formatSchemaMessage(base, validate.errors),
+        validate.errors,
+      );
     }
     return data as T;
   };

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>03 · 架构 · Homer</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="slide">
+    <img class="bg" src="../assets/bg-03-arch.jpg" alt="" />
+    <div class="veil veil-light"></div>
+    <div class="content">
+      <div class="topbar">
+        <span class="brand">HOMER</span>
+        <span>03 / 06</span>
+      </div>
+
+      <div class="kicker">Architecture</div>
+      <h2>星型拓扑 · 冻结契约 · 路径租约</h2>
+      <div class="gold-rule"></div>
+      <p class="lead">LLM 在宿主里规划与实现；Homer CLI 负责拒绝越界。</p>
+
+      <div class="spacer"></div>
+
+      <div class="panel tight">
+        <div class="panel-title">LOOP · 主循环</div>
+        <div class="steps">
+          <div class="step">
+            <div class="cmd">freeze</div>
+            <div class="txt">人批 L0 白话清单 → 契约版本冻结，不可偷偷改</div>
+          </div>
+          <div class="step">
+            <div class="cmd">claim</div>
+            <div class="txt">路径 lease 不重叠才 fan-out；共享文件 single-owner</div>
+          </div>
+          <div class="step">
+            <div class="cmd">packet</div>
+            <div class="txt">冷启动切片交接：L1 切片 + 红线 + 预算，不塞父全文</div>
+          </div>
+          <div class="step">
+            <div class="cmd">gate</div>
+            <div class="txt">回传 patch + evidence；CLI 机检路径与验收，非聊天自证</div>
+          </div>
+        </div>
+        <p class="subnote" style="margin-top:18px">
+          通信：父 ↔ 子；子只读共享冻结制品。<strong style="color:#E8C97A">禁止</strong>实现型 sub 互聊改接口。<br />
+          黑板 <code style="color:#E8C97A">.homer/</code> 是唯一共享真相。
+        </p>
+      </div>
+
+      <div class="footer">
+        <span>契约层人批 · 实现层自治</span>
+        <span>硬门禁在 CLI</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
